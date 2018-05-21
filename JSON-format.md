@@ -47,3 +47,25 @@
     }
 }
 ```
+##### State
+```
+{
+   “type”:”State”,
+   “id” : “s1”,
+   “parentId” : “n1”,
+   “docId” : “doc1”,
+   “geometry” : {
+      “type” : “Point”,
+      “coordinates” : [],
+      “properties” : {
+         “id” : “sg1”
+      }
+   },
+   “properties” : {
+      “name” : “s1”,
+      “description” : “state”,
+      “duality” : “c1”,
+      “connected” : [“t1”, “t2”]
+   }
+}
+```
