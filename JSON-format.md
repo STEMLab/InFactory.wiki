@@ -1,3 +1,12 @@
+User can send their data to the RESTful server of InFactory in JSON format. All the elements in IndoorGML can be expressed by JSON. This is the default format of JSON.
+```
+{
+   "docId" : "", // which document contains this elements
+   "type" : "", // which type of IndoorGML complex feature
+   "id" : "",  // identifier of IndoorGML
+   "parentId" : ""  // the identifier of the element which has the association relationship with this element.
+```
+
 ##### CellSpace
 ```
 
