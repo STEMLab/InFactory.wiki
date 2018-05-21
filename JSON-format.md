@@ -1,5 +1,6 @@
-###### CellSpace
+##### CellSpace
 ```
+
 {
    “type” : ”CellSpace”,
    “id” : “c1”,
@@ -12,7 +13,6 @@
          “id” : “cg1”,
          “extrude” : “true|false”,
          “height” : “1”,
-         “type” : “geojson|wkt”
       }
    },
    “properties” : {
@@ -22,4 +22,28 @@
    }
 }
 
+```
+
+##### CellSpaceBoundary
+```
+{ 
+    “type” : “CellSpaceBoundary”,
+    “id” : “csb1”,
+    “parentId” : “psf1”,
+    “docId” : “doc1”,
+    “geometry” : {
+        “type” : “Surface|LineString”,
+         “coordinates” : [],
+         “properties” : {
+         “id” : “cgb1”,
+         “extrude” : “true|false”,
+         “height” : “value1” //the height of the door
+       }
+    },
+    “properties” : {
+        “name” : “CellBoundary1”,
+        “description” : “cellspaceboundary of cell1”
+        “duality” : “T1”,       
+    }
+}
 ```
