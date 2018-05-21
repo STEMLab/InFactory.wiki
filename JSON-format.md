@@ -69,3 +69,25 @@
    }
 }
 ```
+
+##### Transition
+```
+{
+   “type” : “Transition”,
+   “id” : “t1”,
+   “parentId” : “e1”,
+   “geometry” : {
+      “type” : “LineString”,
+      “coordinates” : [],
+      “properties” : {
+         “id” : “tg1”
+      }
+   },
+   “properties” : {
+      “weight” : “0”,
+      “connects” : [],
+      “duality” : “csb1”
+   }
+}
+
+```
