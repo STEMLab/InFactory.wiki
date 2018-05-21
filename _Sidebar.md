@@ -1,5 +1,5 @@
 **Wiki**
-* [Home](https://github.com/STEMLab/InFactory/wiki)
+* [Introduction](https://github.com/STEMLab/InFactory/wiki)
 
 **Functions of InFactory**
 * [RESTful API](https://github.com/STEMLab/InFactory/wiki/RESTful-API)
