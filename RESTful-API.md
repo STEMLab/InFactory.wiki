@@ -1,7 +1,7 @@
 Introduction
 ------------
 
-User can use InFactory regardless of the development environment via RESTful API of InFactory. RESTful API is based on CRUD function on IndoorGML complex features. Users can create IndoorGML by writing their own indoor space information according to the predefined JSON(Javascript Object Notation) based form. And the JSON data is sent to InFactory's server via HTTP method requests-**PUT**/**GET**/**POST**/**DELETE**.
+User can use InFactory regardless of the development environment via RESTful API of InFactory. RESTful API is based on CRUD function on IndoorGML complex features. Users can create IndoorGML by writing their own indoor space information according to the predefined JSON(Javascript Object Notation) based form.
 
 JSON format
 -----------
@@ -11,31 +11,400 @@ All IndoorGML complex features can be represented by this JSON format. Those are
 How to use
 ----------
 
-First of all, user need to implements their own client program which sends Http requests to the server. If there is no client program, I recommend to use [InSomnia](https://insomnia.rest/), which is the debug tool for RESTful API with sending Http request to the server program.
+First of all, user need to implements their own client program which sends Http requests to the server. If there is no client program, It is recommended to use [InSomnia](https://insomnia.rest/), which is the debug tool for RESTful API. Using insomnia, user can send Http request to the RESTful API server program.
 
-### URL
+### Quick Start
 
-InFactory is executed at the local. So the base url is `http://localhost:(the port number used)/`. I will describe base url as (base url) at the below items. Follow Items are the urls which will be used for requests.
+#### 1. InFactory
 
--	Document : `(base url)/documents/(Document Id)`
--	Indoorfeatures :`(base url)/documents/(document Id)/indoorfeatures/(id of Indoorfeatures)`
--	PrimalSpaceFeatures : `(base url)/(document Id)/primalspacefeatures/(id of PrimalSpaceFeatures)`
--	MultiLayeredGraph : `(base url)/(document Id)/multilayeredgraph/(id of MultiLayeredGraph)`
--	CellSpace : `(base url)/(document Id)/cellspace/(id of CellSpace)`
--	CellSpaceBoundary : `(base url)/(document Id)/cellspaceboundary/(id of CellSpaceBoundary)`
--	SpaceLayers : `(base url)/(document Id)/spacelayers/(id of SpaceLayers)`
--	SpaceLayer : `(base url)/(document Id)/spacelayer/(id of SpaceLayer)`
--	Nodes : `(base url)/(document Id)/nodes/(id of Nodes)`
--	Edges : `(base url)/(document Id)/edges/(id of Edges)`
--	State : `(base url)/(document Id)/state/(id of State)`
--	Transition : `(base url)/(document Id)/transition/(id of Transition)`
+```
+$ mvn clean install
+$ mvn jetty:run "-Djetty.port=9797"
+```
 
-### Http method
+#### 2. POST
 
-##### PUT
+##### 2.1. Create Document
 
-##### GET
+First of all, It is needed to create the document.
 
-##### POST
+###### URL
 
-##### DELETE
+`/documents/:id`
+
+-	parameter : `id=[alphanumeric id which starts as a alphabet]`
+
+###### Example of the url
+
+```
+$ POST http://localhost:9797/documents/doc1
+```
+
+###### Body
+
+-	Content-Type : "application/json"
+-	Accept : "application/json"
+
+```
+{
+	"id":"doc1"
+}
+```
+
+###### Response
+
+-	Status : 201 created / 404 NOT FOUND
+-	Content-Type : None
+
+##### 2.2. Create Indoorfeatures
+
+Next, the Indoorfeatures feature can be created by sending the below request to the server.
+
+InFactory support unordered creation of the feature in IndoorGML.
+
+###### URL
+
+`/documents/:docId/indoorfeatures/:id`
+
+-	parameter : `docId | id =[alphanumeric id which starts as a alphabet]`
+
+###### Example of the url
+
+```
+$ POST http://localhost:9797/documents/doc1/indoorfeatures/if1
+```
+
+###### Body
+
+-	Content-Type : "application/json"
+-	Accept : "application/json"
+
+```
+{
+	"docId":"doc1", //the id of the document which this elements are contained.
+	"id":"lf1" //the id of the feature.
+}
+```
+
+###### Response
+
+-	Status : 201 created / 404 NOT FOUND
+-	Content-Type : None
+
+##### 2.3. Create PrimalSpaceFeatures
+
+###### URL
+
+`/documents/:docId/primalspacefeatures/:id`
+
+-	parameter : `docId | id =[alphanumeric id which starts as a alphabet]`
+
+###### Example of the url
+
+```
+$ POST http://localhost:9797/documents/doc1primalspacefeatures/pf1
+```
+
+###### Body
+
+-	Content-Type : "application/json"
+-	Accept : "application/json"
+
+```
+{
+	"docId":"doc1",
+	"parentId":"lf1",
+	"id":"psf1"
+}
+```
+
+###### Response
+
+-	Status : 201 created / 404 NOT FOUND
+-	Content-Type : None
+
+##### 2.4. Create CellSpace
+
+###### URL
+
+`/documents/:docId/cellspace/:id`
+
+-	parameter : `docId | id =[alphanumeric id which starts as a alphabet]`
+
+###### Example of the URL
+
+```
+$ POST http://localhost:9797/documents/doc1/cellspace/c1
+```
+
+###### Body
+
+-	Content-Type : "application/json"
+-	Accept : "application/json"
+
+```
+{
+	"docId":"doc1",
+	"parentId":"psf1",
+	"id":"c1",
+	"geometry": {
+		"type" : "Solid",
+		"coordinates" : "SOLID (( ((0 0 0, 0 1 0, 1 1 0, 1 0 0, 0 0 0)), ((0 0 0, 0 1 0, 0 1 1, 0 0 1, 0 0 0)), ((0 0 0, 1 0 0, 1 0 1, 0 0 1, 0 0 0)), ((1 1 1, 1 0 1, 0 0 1, 0 1 1, 1 1 1)), ((1 1 1, 1 0 1, 1 0 0, 1 1 0, 1 1 1)), ((1 1 1, 1 1 0, 0 1 0, 0 1 1, 1 1 1)) ))",
+		"properties" : {
+			"id" : "c1g",
+			"type" : "wkt"
+		}
+	}
+}
+```
+
+###### Response
+
+-	Status : 201 created / 404 NOT FOUND
+-	Content-Type : None
+
+#### 3. GET
+
+##### 3.1. GET documents
+
+The request is sent as the below.
+
+###### URL
+
+`/documents/:docId`
+
+-	parameter : `docId =[alphanumeric id which starts as a alphabet]`
+
+###### Example of the url
+
+```
+$ GET http://localhost:9797/documents/doc1/
+```
+
+###### Body
+
+-	Content-Type : None
+-	Accept : None
+
+###### Response
+
+-	Status : 302 FOUND / 404 NOT FOUND
+-	Content-Type : "application/xml"
+
+```
+<IndoorFeatures
+	xmlns:gml="http://www.opengis.net/gml/3.2"
+	xmlns:xlink="http://www.w3.org/1999/xlink"
+	xmlns="http://www.opengis.net/indoorgml/1.0/core"
+	xmlns:navi="http://www.opengis.net/indoorgml/1.0/navigation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" gml:id="lf1" xsi:schemaLocation="http://www.opengis.net/indoorgml/1.0/core http://schemas.opengis.net/indoorgml/1.0/indoorgmlcore.xsd http://www.opengis.net/indoorgml/1.0/navigation http://schemas.opengis.net/indoorgml/1.0/indoorgmlnavi.xsd">
+	<gml:boundedBy xsi:nil="true"/>
+	<primalSpaceFeatures>
+		<PrimalSpaceFeatures gml:id="psf1">
+			<gml:boundedBy xsi:nil="true"/>
+			<cellSpaceMember>
+				<CellSpace gml:id="c1">
+					<gml:boundedBy xsi:nil="true"/>
+					<cellSpaceGeometry>
+						<Geometry3D>
+							<gml:Solid gml:id="c1g">
+								<gml:exterior>
+									<gml:Shell>
+										<gml:surfaceMember>
+											<gml:Polygon>
+												<gml:exterior>
+													<gml:LinearRing>
+														<gml:pos srsDimension="3">0.0 0.0 0.0</gml:pos>
+														<gml:pos srsDimension="3">0.0 1.0 0.0</gml:pos>
+														<gml:pos srsDimension="3">1.0 1.0 0.0</gml:pos>
+														<gml:pos srsDimension="3">1.0 0.0 0.0</gml:pos>
+														<gml:pos srsDimension="3">0.0 0.0 0.0</gml:pos>
+													</gml:LinearRing>
+												</gml:exterior>
+											</gml:Polygon>
+										</gml:surfaceMember>
+										<gml:surfaceMember>
+											<gml:Polygon>
+												<gml:exterior>
+													<gml:LinearRing>
+														<gml:pos srsDimension="3">0.0 0.0 0.0</gml:pos>
+														<gml:pos srsDimension="3">0.0 1.0 0.0</gml:pos>
+														<gml:pos srsDimension="3">0.0 1.0 1.0</gml:pos>
+														<gml:pos srsDimension="3">0.0 0.0 1.0</gml:pos>
+														<gml:pos srsDimension="3">0.0 0.0 0.0</gml:pos>
+													</gml:LinearRing>
+												</gml:exterior>
+											</gml:Polygon>
+										</gml:surfaceMember>
+										<gml:surfaceMember>
+											<gml:Polygon>
+												<gml:exterior>
+													<gml:LinearRing>
+														<gml:pos srsDimension="3">0.0 0.0 0.0</gml:pos>
+														<gml:pos srsDimension="3">1.0 0.0 0.0</gml:pos>
+														<gml:pos srsDimension="3">1.0 0.0 1.0</gml:pos>
+														<gml:pos srsDimension="3">0.0 0.0 1.0</gml:pos>
+														<gml:pos srsDimension="3">0.0 0.0 0.0</gml:pos>
+													</gml:LinearRing>
+												</gml:exterior>
+											</gml:Polygon>
+										</gml:surfaceMember>
+										<gml:surfaceMember>
+											<gml:Polygon>
+												<gml:exterior>
+													<gml:LinearRing>
+														<gml:pos srsDimension="3">1.0 1.0 1.0</gml:pos>
+														<gml:pos srsDimension="3">1.0 0.0 1.0</gml:pos>
+														<gml:pos srsDimension="3">0.0 0.0 1.0</gml:pos>
+														<gml:pos srsDimension="3">0.0 1.0 1.0</gml:pos>
+														<gml:pos srsDimension="3">1.0 1.0 1.0</gml:pos>
+													</gml:LinearRing>
+												</gml:exterior>
+											</gml:Polygon>
+										</gml:surfaceMember>
+										<gml:surfaceMember>
+											<gml:Polygon>
+												<gml:exterior>
+													<gml:LinearRing>
+														<gml:pos srsDimension="3">1.0 1.0 1.0</gml:pos>
+														<gml:pos srsDimension="3">1.0 0.0 1.0</gml:pos>
+														<gml:pos srsDimension="3">1.0 0.0 0.0</gml:pos>
+														<gml:pos srsDimension="3">1.0 1.0 0.0</gml:pos>
+														<gml:pos srsDimension="3">1.0 1.0 1.0</gml:pos>
+													</gml:LinearRing>
+												</gml:exterior>
+											</gml:Polygon>
+										</gml:surfaceMember>
+										<gml:surfaceMember>
+											<gml:Polygon>
+												<gml:exterior>
+													<gml:LinearRing>
+														<gml:pos srsDimension="3">1.0 1.0 1.0</gml:pos>
+														<gml:pos srsDimension="3">1.0 1.0 0.0</gml:pos>
+														<gml:pos srsDimension="3">0.0 1.0 0.0</gml:pos>
+														<gml:pos srsDimension="3">0.0 1.0 1.0</gml:pos>
+														<gml:pos srsDimension="3">1.0 1.0 1.0</gml:pos>
+													</gml:LinearRing>
+												</gml:exterior>
+											</gml:Polygon>
+										</gml:surfaceMember>
+									</gml:Shell>
+								</gml:exterior>
+							</gml:Solid>
+						</Geometry3D>
+					</cellSpaceGeometry>
+				</CellSpace>
+			</cellSpaceMember>
+		</PrimalSpaceFeatures>
+	</primalSpaceFeatures>
+</IndoorFeatures>
+
+```
+
+##### 3.2. GET CellSpace
+
+###### URL
+
+`/documents/:docId/cellspace/:id`
+
+-	parameter : `docId | id =[alphanumeric id which starts as a alphabet]`
+
+###### Example of the url
+
+```
+$ GET http://localhost:9797/documents/doc1/cellspace/c1
+```
+
+###### Body
+
+-	Content-Type : None
+-	Accept : None
+
+###### Response
+
+-	Status : 302 FOUND / 404 NOT FOUND
+-	Content-Type : "application/json"
+
+```
+{
+	"docId":"doc1",
+	"parentId":"psf1",
+	"id":"c1",
+	"geometry": {
+		"type" : "Solid",
+		"coordinates" : "SOLID (( ((0 0 0, 0 1 0, 1 1 0, 1 0 0, 0 0 0)), ((0 0 0, 0 1 0, 0 1 1, 0 0 1, 0 0 0)), ((0 0 0, 1 0 0, 1 0 1, 0 0 1, 0 0 0)), ((1 1 1, 1 0 1, 0 0 1, 0 1 1, 1 1 1)), ((1 1 1, 1 0 1, 1 0 0, 1 1 0, 1 1 1)), ((1 1 1, 1 1 0, 0 1 0, 0 1 1, 1 1 1)) ))",
+		"properties" : {
+			"id" : "c1g",
+			"type" : "wkt"
+		}
+	}
+}
+```
+
+#### 4. PUT
+
+InFactory changes the contents of the existing features fully when Infactory receives "PUT" request.
+
+###### URL
+
+`/documents/:docId/cellspace/:id`
+
+-	parameter : `docId | id =[alphanumeric id which starts as a alphabet]`
+
+###### Example of the url
+
+```
+$ PUT http://localhost:9797/documents/doc1/cellspace/c1
+```
+
+###### Body
+
+-	Content-Type : "application/json"
+-	Accept : "application/json"
+
+```
+{
+	"docId":"doc1",
+	"parentId":"psf1",
+	"id":"c1",
+	"geometry": {
+		"type" : "Solid",
+		"coordinates" : "SOLID (( ((0 0 0, 0 1 0, 1 1 0, 1 0 0, 0 0 0)), ((0 0 0, 0 1 0, 0 1 1, 0 0 1, 0 0 0)), ((0 0 0, 1 0 0, 1 0 1, 0 0 1, 0 0 0)), ((1 1 1, 1 0 1, 0 0 1, 0 1 1, 1 1 1)), ((1 1 1, 1 0 1, 1 0 0, 1 1 0, 1 1 1)), ((1 1 1, 1 1 0, 0 1 0, 0 1 1, 1 1 1)) ))",
+		"properties" : {
+			"id" : "c1g",
+			"type" : "wkt"
+		}
+	}
+}
+```
+
+###### Response
+
+-	Status : 201 CREATED / 404 NOT FOUND
+-	Content-Type : None
+
+#### 5. DELETE
+
+This request removes CellSpace "c1" at the server.
+
+###### URL
+
+`/documents/:docId/cellspace/:id`
+
+-	parameter : `docId | id =[alphanumeric id which starts as a alphabet]`
+
+###### Example of the url
+
+```
+$ DELETE http://localhost:9797/documents/doc1/cellspace/c1
+```
+
+###### Body
+
+-	Content-Type : None
+-	Accept : None
+
+###### Response
+
+-	Status : 204 NO CONTENT / 404 NOT FOUND
+-	Content-Type : None

@@ -1,3 +1,5 @@
+* [Home](https://github.com/STEMLab/InFactory/wiki)
+
 **Functions of InFactory**
 *  [RESTful API](https://github.com/STEMLab/InFactory/wiki/RESTful-API)
 * [CRUD API](https://github.com/STEMLab/InFactory/wiki/CRUD-API)
