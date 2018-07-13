@@ -1,6 +1,3 @@
-Home
-====
-
 What is InFactory?
 ------------------
 

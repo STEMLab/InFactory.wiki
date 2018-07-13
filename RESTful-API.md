@@ -1,6 +1,3 @@
-RESTful API
-===========
-
 Introduction
 ------------
 
