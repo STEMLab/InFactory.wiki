@@ -11,11 +11,11 @@ All IndoorGML complex features can be represented by this JSON format. Those are
 How to use
 ----------
 
-First of all, user need to implements their own client program which sends Http requests to the server. If there is no client program, I recommend to use [InSomnia](https://insomnia.rest/), which is the debug tool for RESTful API with sending Http request to the server program.
+First of all, user need to implements their own client program which sends Http requests to the server. If there is no client program, it is recommend to use [InSomnia](https://insomnia.rest/), which is the debug tool for RESTful API with sending Http request to the server program.
 
 ### URL
 
-InFactory is executed at the local. So the base url is `http://localhost:(the port number used)/`. I will describe base url as (base url) at the below items. Follow Items are the urls which will be used for requests.
+InFactory is executed at the local. So the base url is `http://localhost:(the port number used)/`.  it will be describe base url as below (base url; Following Items are the urls which will be used for requests.
 
 -	Document : `(base url)/documents/(Document Id)`
 -	Indoorfeatures :`(base url)/documents/(document Id)/indoorfeatures/(id of Indoorfeatures)`
