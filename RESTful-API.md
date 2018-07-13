@@ -11,7 +11,7 @@ All IndoorGML complex features can be represented by this JSON format. Those are
 How to use
 ----------
 
-First of all, user need to implements their own client program which sends Http requests to the server. If there is no client program, it is recommend to use [InSomnia](https://insomnia.rest/), which is the debug tool for RESTful API with sending Http request to the server program.
+First of all, user need to implements their own client program which sends Http requests to the server. If there is no client program, it is recommended to use [InSomnia](https://insomnia.rest/), which is the debug tool for RESTful API with sending Http request to the server program.
 
 ### Quick Start
 
