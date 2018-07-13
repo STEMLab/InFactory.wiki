@@ -11,7 +11,7 @@ All IndoorGML complex features can be represented by this JSON format. Those are
 How to use
 ----------
 
-First of all, user need to implements their own client program which sends Http requests to the server. If there is no client program, It is recommended to use [InSomnia](https://insomnia.rest/), which is the debug tool for RESTful API. Using insomnia, user can send Http request to the RESTful API server program.
+First of all, user need to implements their own client program which sends Http requests to the server. If there is no client program, it is recommend to use [InSomnia](https://insomnia.rest/), which is the debug tool for RESTful API with sending Http request to the server program.
 
 ### Quick Start
 
@@ -47,7 +47,7 @@ $ POST http://localhost:9797/documents/doc1
 
 ```
 {
-	"id":"doc1"
+    "id":"doc1"
 }
 ```
 
@@ -81,8 +81,8 @@ $ POST http://localhost:9797/documents/doc1/indoorfeatures/if1
 
 ```
 {
-	"docId":"doc1", //the id of the document which this elements are contained.
-	"id":"lf1" //the id of the feature.
+    "docId":"doc1", //the id of the document which this elements are contained.
+    "id":"lf1" //the id of the feature.
 }
 ```
 
@@ -112,9 +112,9 @@ $ POST http://localhost:9797/documents/doc1primalspacefeatures/pf1
 
 ```
 {
-	"docId":"doc1",
-	"parentId":"lf1",
-	"id":"psf1"
+    "docId":"doc1",
+    "parentId":"lf1",
+    "id":"psf1"
 }
 ```
 
@@ -144,17 +144,17 @@ $ POST http://localhost:9797/documents/doc1/cellspace/c1
 
 ```
 {
-	"docId":"doc1",
-	"parentId":"psf1",
-	"id":"c1",
-	"geometry": {
-		"type" : "Solid",
-		"coordinates" : "SOLID (( ((0 0 0, 0 1 0, 1 1 0, 1 0 0, 0 0 0)), ((0 0 0, 0 1 0, 0 1 1, 0 0 1, 0 0 0)), ((0 0 0, 1 0 0, 1 0 1, 0 0 1, 0 0 0)), ((1 1 1, 1 0 1, 0 0 1, 0 1 1, 1 1 1)), ((1 1 1, 1 0 1, 1 0 0, 1 1 0, 1 1 1)), ((1 1 1, 1 1 0, 0 1 0, 0 1 1, 1 1 1)) ))",
-		"properties" : {
-			"id" : "c1g",
-			"type" : "wkt"
-		}
-	}
+    "docId":"doc1",
+    "parentId":"psf1",
+    "id":"c1",
+    "geometry": {
+        "type" : "Solid",
+        "coordinates" : "SOLID (( ((0 0 0, 0 1 0, 1 1 0, 1 0 0, 0 0 0)), ((0 0 0, 0 1 0, 0 1 1, 0 0 1, 0 0 0)), ((0 0 0, 1 0 0, 1 0 1, 0 0 1, 0 0 0)), ((1 1 1, 1 0 1, 0 0 1, 0 1 1, 1 1 1)), ((1 1 1, 1 0 1, 1 0 0, 1 1 0, 1 1 1)), ((1 1 1, 1 1 0, 0 1 0, 0 1 1, 1 1 1)) ))",
+        "properties" : {
+            "id" : "c1g",
+            "type" : "wkt"
+        }
+    }
 }
 ```
 
@@ -193,110 +193,110 @@ $ GET http://localhost:9797/documents/doc1/
 
 ```
 <IndoorFeatures
-	xmlns:gml="http://www.opengis.net/gml/3.2"
-	xmlns:xlink="http://www.w3.org/1999/xlink"
-	xmlns="http://www.opengis.net/indoorgml/1.0/core"
-	xmlns:navi="http://www.opengis.net/indoorgml/1.0/navigation"
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" gml:id="lf1" xsi:schemaLocation="http://www.opengis.net/indoorgml/1.0/core http://schemas.opengis.net/indoorgml/1.0/indoorgmlcore.xsd http://www.opengis.net/indoorgml/1.0/navigation http://schemas.opengis.net/indoorgml/1.0/indoorgmlnavi.xsd">
-	<gml:boundedBy xsi:nil="true"/>
-	<primalSpaceFeatures>
-		<PrimalSpaceFeatures gml:id="psf1">
-			<gml:boundedBy xsi:nil="true"/>
-			<cellSpaceMember>
-				<CellSpace gml:id="c1">
-					<gml:boundedBy xsi:nil="true"/>
-					<cellSpaceGeometry>
-						<Geometry3D>
-							<gml:Solid gml:id="c1g">
-								<gml:exterior>
-									<gml:Shell>
-										<gml:surfaceMember>
-											<gml:Polygon>
-												<gml:exterior>
-													<gml:LinearRing>
-														<gml:pos srsDimension="3">0.0 0.0 0.0</gml:pos>
-														<gml:pos srsDimension="3">0.0 1.0 0.0</gml:pos>
-														<gml:pos srsDimension="3">1.0 1.0 0.0</gml:pos>
-														<gml:pos srsDimension="3">1.0 0.0 0.0</gml:pos>
-														<gml:pos srsDimension="3">0.0 0.0 0.0</gml:pos>
-													</gml:LinearRing>
-												</gml:exterior>
-											</gml:Polygon>
-										</gml:surfaceMember>
-										<gml:surfaceMember>
-											<gml:Polygon>
-												<gml:exterior>
-													<gml:LinearRing>
-														<gml:pos srsDimension="3">0.0 0.0 0.0</gml:pos>
-														<gml:pos srsDimension="3">0.0 1.0 0.0</gml:pos>
-														<gml:pos srsDimension="3">0.0 1.0 1.0</gml:pos>
-														<gml:pos srsDimension="3">0.0 0.0 1.0</gml:pos>
-														<gml:pos srsDimension="3">0.0 0.0 0.0</gml:pos>
-													</gml:LinearRing>
-												</gml:exterior>
-											</gml:Polygon>
-										</gml:surfaceMember>
-										<gml:surfaceMember>
-											<gml:Polygon>
-												<gml:exterior>
-													<gml:LinearRing>
-														<gml:pos srsDimension="3">0.0 0.0 0.0</gml:pos>
-														<gml:pos srsDimension="3">1.0 0.0 0.0</gml:pos>
-														<gml:pos srsDimension="3">1.0 0.0 1.0</gml:pos>
-														<gml:pos srsDimension="3">0.0 0.0 1.0</gml:pos>
-														<gml:pos srsDimension="3">0.0 0.0 0.0</gml:pos>
-													</gml:LinearRing>
-												</gml:exterior>
-											</gml:Polygon>
-										</gml:surfaceMember>
-										<gml:surfaceMember>
-											<gml:Polygon>
-												<gml:exterior>
-													<gml:LinearRing>
-														<gml:pos srsDimension="3">1.0 1.0 1.0</gml:pos>
-														<gml:pos srsDimension="3">1.0 0.0 1.0</gml:pos>
-														<gml:pos srsDimension="3">0.0 0.0 1.0</gml:pos>
-														<gml:pos srsDimension="3">0.0 1.0 1.0</gml:pos>
-														<gml:pos srsDimension="3">1.0 1.0 1.0</gml:pos>
-													</gml:LinearRing>
-												</gml:exterior>
-											</gml:Polygon>
-										</gml:surfaceMember>
-										<gml:surfaceMember>
-											<gml:Polygon>
-												<gml:exterior>
-													<gml:LinearRing>
-														<gml:pos srsDimension="3">1.0 1.0 1.0</gml:pos>
-														<gml:pos srsDimension="3">1.0 0.0 1.0</gml:pos>
-														<gml:pos srsDimension="3">1.0 0.0 0.0</gml:pos>
-														<gml:pos srsDimension="3">1.0 1.0 0.0</gml:pos>
-														<gml:pos srsDimension="3">1.0 1.0 1.0</gml:pos>
-													</gml:LinearRing>
-												</gml:exterior>
-											</gml:Polygon>
-										</gml:surfaceMember>
-										<gml:surfaceMember>
-											<gml:Polygon>
-												<gml:exterior>
-													<gml:LinearRing>
-														<gml:pos srsDimension="3">1.0 1.0 1.0</gml:pos>
-														<gml:pos srsDimension="3">1.0 1.0 0.0</gml:pos>
-														<gml:pos srsDimension="3">0.0 1.0 0.0</gml:pos>
-														<gml:pos srsDimension="3">0.0 1.0 1.0</gml:pos>
-														<gml:pos srsDimension="3">1.0 1.0 1.0</gml:pos>
-													</gml:LinearRing>
-												</gml:exterior>
-											</gml:Polygon>
-										</gml:surfaceMember>
-									</gml:Shell>
-								</gml:exterior>
-							</gml:Solid>
-						</Geometry3D>
-					</cellSpaceGeometry>
-				</CellSpace>
-			</cellSpaceMember>
-		</PrimalSpaceFeatures>
-	</primalSpaceFeatures>
+    xmlns:gml="http://www.opengis.net/gml/3.2"
+    xmlns:xlink="http://www.w3.org/1999/xlink"
+    xmlns="http://www.opengis.net/indoorgml/1.0/core"
+    xmlns:navi="http://www.opengis.net/indoorgml/1.0/navigation"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" gml:id="lf1" xsi:schemaLocation="http://www.opengis.net/indoorgml/1.0/core http://schemas.opengis.net/indoorgml/1.0/indoorgmlcore.xsd http://www.opengis.net/indoorgml/1.0/navigation http://schemas.opengis.net/indoorgml/1.0/indoorgmlnavi.xsd">
+    <gml:boundedBy xsi:nil="true"/>
+    <primalSpaceFeatures>
+        <PrimalSpaceFeatures gml:id="psf1">
+            <gml:boundedBy xsi:nil="true"/>
+            <cellSpaceMember>
+                <CellSpace gml:id="c1">
+                    <gml:boundedBy xsi:nil="true"/>
+                    <cellSpaceGeometry>
+                        <Geometry3D>
+                            <gml:Solid gml:id="c1g">
+                                <gml:exterior>
+                                    <gml:Shell>
+                                        <gml:surfaceMember>
+                                            <gml:Polygon>
+                                                <gml:exterior>
+                                                    <gml:LinearRing>
+                                                        <gml:pos srsDimension="3">0.0 0.0 0.0</gml:pos>
+                                                        <gml:pos srsDimension="3">0.0 1.0 0.0</gml:pos>
+                                                        <gml:pos srsDimension="3">1.0 1.0 0.0</gml:pos>
+                                                        <gml:pos srsDimension="3">1.0 0.0 0.0</gml:pos>
+                                                        <gml:pos srsDimension="3">0.0 0.0 0.0</gml:pos>
+                                                    </gml:LinearRing>
+                                                </gml:exterior>
+                                            </gml:Polygon>
+                                        </gml:surfaceMember>
+                                        <gml:surfaceMember>
+                                            <gml:Polygon>
+                                                <gml:exterior>
+                                                    <gml:LinearRing>
+                                                        <gml:pos srsDimension="3">0.0 0.0 0.0</gml:pos>
+                                                        <gml:pos srsDimension="3">0.0 1.0 0.0</gml:pos>
+                                                        <gml:pos srsDimension="3">0.0 1.0 1.0</gml:pos>
+                                                        <gml:pos srsDimension="3">0.0 0.0 1.0</gml:pos>
+                                                        <gml:pos srsDimension="3">0.0 0.0 0.0</gml:pos>
+                                                    </gml:LinearRing>
+                                                </gml:exterior>
+                                            </gml:Polygon>
+                                        </gml:surfaceMember>
+                                        <gml:surfaceMember>
+                                            <gml:Polygon>
+                                                <gml:exterior>
+                                                    <gml:LinearRing>
+                                                        <gml:pos srsDimension="3">0.0 0.0 0.0</gml:pos>
+                                                        <gml:pos srsDimension="3">1.0 0.0 0.0</gml:pos>
+                                                        <gml:pos srsDimension="3">1.0 0.0 1.0</gml:pos>
+                                                        <gml:pos srsDimension="3">0.0 0.0 1.0</gml:pos>
+                                                        <gml:pos srsDimension="3">0.0 0.0 0.0</gml:pos>
+                                                    </gml:LinearRing>
+                                                </gml:exterior>
+                                            </gml:Polygon>
+                                        </gml:surfaceMember>
+                                        <gml:surfaceMember>
+                                            <gml:Polygon>
+                                                <gml:exterior>
+                                                    <gml:LinearRing>
+                                                        <gml:pos srsDimension="3">1.0 1.0 1.0</gml:pos>
+                                                        <gml:pos srsDimension="3">1.0 0.0 1.0</gml:pos>
+                                                        <gml:pos srsDimension="3">0.0 0.0 1.0</gml:pos>
+                                                        <gml:pos srsDimension="3">0.0 1.0 1.0</gml:pos>
+                                                        <gml:pos srsDimension="3">1.0 1.0 1.0</gml:pos>
+                                                    </gml:LinearRing>
+                                                </gml:exterior>
+                                            </gml:Polygon>
+                                        </gml:surfaceMember>
+                                        <gml:surfaceMember>
+                                            <gml:Polygon>
+                                                <gml:exterior>
+                                                    <gml:LinearRing>
+                                                        <gml:pos srsDimension="3">1.0 1.0 1.0</gml:pos>
+                                                        <gml:pos srsDimension="3">1.0 0.0 1.0</gml:pos>
+                                                        <gml:pos srsDimension="3">1.0 0.0 0.0</gml:pos>
+                                                        <gml:pos srsDimension="3">1.0 1.0 0.0</gml:pos>
+                                                        <gml:pos srsDimension="3">1.0 1.0 1.0</gml:pos>
+                                                    </gml:LinearRing>
+                                                </gml:exterior>
+                                            </gml:Polygon>
+                                        </gml:surfaceMember>
+                                        <gml:surfaceMember>
+                                            <gml:Polygon>
+                                                <gml:exterior>
+                                                    <gml:LinearRing>
+                                                        <gml:pos srsDimension="3">1.0 1.0 1.0</gml:pos>
+                                                        <gml:pos srsDimension="3">1.0 1.0 0.0</gml:pos>
+                                                        <gml:pos srsDimension="3">0.0 1.0 0.0</gml:pos>
+                                                        <gml:pos srsDimension="3">0.0 1.0 1.0</gml:pos>
+                                                        <gml:pos srsDimension="3">1.0 1.0 1.0</gml:pos>
+                                                    </gml:LinearRing>
+                                                </gml:exterior>
+                                            </gml:Polygon>
+                                        </gml:surfaceMember>
+                                    </gml:Shell>
+                                </gml:exterior>
+                            </gml:Solid>
+                        </Geometry3D>
+                    </cellSpaceGeometry>
+                </CellSpace>
+            </cellSpaceMember>
+        </PrimalSpaceFeatures>
+    </primalSpaceFeatures>
 </IndoorFeatures>
 
 ```
@@ -327,17 +327,17 @@ $ GET http://localhost:9797/documents/doc1/cellspace/c1
 
 ```
 {
-	"docId":"doc1",
-	"parentId":"psf1",
-	"id":"c1",
-	"geometry": {
-		"type" : "Solid",
-		"coordinates" : "SOLID (( ((0 0 0, 0 1 0, 1 1 0, 1 0 0, 0 0 0)), ((0 0 0, 0 1 0, 0 1 1, 0 0 1, 0 0 0)), ((0 0 0, 1 0 0, 1 0 1, 0 0 1, 0 0 0)), ((1 1 1, 1 0 1, 0 0 1, 0 1 1, 1 1 1)), ((1 1 1, 1 0 1, 1 0 0, 1 1 0, 1 1 1)), ((1 1 1, 1 1 0, 0 1 0, 0 1 1, 1 1 1)) ))",
-		"properties" : {
-			"id" : "c1g",
-			"type" : "wkt"
-		}
-	}
+    "docId":"doc1",
+    "parentId":"psf1",
+    "id":"c1",
+    "geometry": {
+        "type" : "Solid",
+        "coordinates" : "SOLID (( ((0 0 0, 0 1 0, 1 1 0, 1 0 0, 0 0 0)), ((0 0 0, 0 1 0, 0 1 1, 0 0 1, 0 0 0)), ((0 0 0, 1 0 0, 1 0 1, 0 0 1, 0 0 0)), ((1 1 1, 1 0 1, 0 0 1, 0 1 1, 1 1 1)), ((1 1 1, 1 0 1, 1 0 0, 1 1 0, 1 1 1)), ((1 1 1, 1 1 0, 0 1 0, 0 1 1, 1 1 1)) ))",
+        "properties" : {
+            "id" : "c1g",
+            "type" : "wkt"
+        }
+    }
 }
 ```
 
@@ -364,17 +364,17 @@ $ PUT http://localhost:9797/documents/doc1/cellspace/c1
 
 ```
 {
-	"docId":"doc1",
-	"parentId":"psf1",
-	"id":"c1",
-	"geometry": {
-		"type" : "Solid",
-		"coordinates" : "SOLID (( ((0 0 0, 0 1 0, 1 1 0, 1 0 0, 0 0 0)), ((0 0 0, 0 1 0, 0 1 1, 0 0 1, 0 0 0)), ((0 0 0, 1 0 0, 1 0 1, 0 0 1, 0 0 0)), ((1 1 1, 1 0 1, 0 0 1, 0 1 1, 1 1 1)), ((1 1 1, 1 0 1, 1 0 0, 1 1 0, 1 1 1)), ((1 1 1, 1 1 0, 0 1 0, 0 1 1, 1 1 1)) ))",
-		"properties" : {
-			"id" : "c1g",
-			"type" : "wkt"
-		}
-	}
+    "docId":"doc1",
+    "parentId":"psf1",
+    "id":"c1",
+    "geometry": {
+        "type" : "Solid",
+        "coordinates" : "SOLID (( ((0 0 0, 0 1 0, 1 1 0, 1 0 0, 0 0 0)), ((0 0 0, 0 1 0, 0 1 1, 0 0 1, 0 0 0)), ((0 0 0, 1 0 0, 1 0 1, 0 0 1, 0 0 0)), ((1 1 1, 1 0 1, 0 0 1, 0 1 1, 1 1 1)), ((1 1 1, 1 0 1, 1 0 0, 1 1 0, 1 1 1)), ((1 1 1, 1 1 0, 0 1 0, 0 1 1, 1 1 1)) ))",
+        "properties" : {
+            "id" : "c1g",
+            "type" : "wkt"
+        }
+    }
 }
 ```
 
