@@ -1,7 +1,7 @@
 **Functions of InFactory**
 *  [RESTful API](https://github.com/STEMLab/InFactory/wiki/RESTful-API)
-* [CRUD API]
-* [Database]
+* [CRUD API](https://github.com/STEMLab/InFactory/wiki/CRUD-API)
+* [Database](https://github.com/STEMLab/InFactory/wiki/Database)
 
 
 **Data in InFactory**
