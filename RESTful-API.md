@@ -15,7 +15,7 @@ First of all, user need to implements their own client program which sends Http 
 
 ### Quick Start
 
-#### 1. InFactory
+#### 1. How to run InFactory
 
 ```
 $ mvn clean install
@@ -24,9 +24,32 @@ $ mvn jetty:run "-Djetty.port=9797"
 
 #### 2. POST
 
+
+###### Example code with Javascript
+
+```
+var req = new XMLHttpRequest();
+req.open('POST', 'http://localhost:9797/documents/:id');
+req.setRequestHeader('Content-type', 'application/json');
+req.send(JSON.stringify({
+  docId: "doc1"
+}));
+
+req.onreadystatechange = function (e) {
+  if (req.readyState === XMLHttpRequest.DONE) {
+    if(req.status === 201) {
+      console.log(req.responseText);
+    } else {
+      console.log("Error!");
+    }
+  }
+};
+```
+
 ##### 2.1. Create Document
 
-First of all, It is needed to create the document.
+First of all, It is needed to create a document
+
 
 ###### URL
 
@@ -164,6 +187,26 @@ $ POST http://localhost:9797/documents/doc1/cellspace/c1
 -	Content-Type : None
 
 #### 3. GET
+
+###### Example code of Javascript
+
+```
+var req = new XMLHttpRequest();
+req.open('GET', 'http://localhost:9797/documents/doc1/cellspace/c1');
+req.send();
+
+req.onreadystatechange = function (e) {
+  if (req.readyState === XMLHttpRequest.DONE) {
+    if(req.status === 302) {
+      console.log(req.responseText);
+    } else {
+      console.log("Error!");
+    }
+  }
+};
+
+```
+
 
 ##### 3.1. GET documents
 
@@ -345,6 +388,37 @@ $ GET http://localhost:9797/documents/doc1/cellspace/c1
 
 InFactory changes the contents of the existing features fully when Infactory receives "PUT" request.
 
+###### Example code of Javascript
+
+```
+var req = new XMLHttpRequest();
+req.open('PUT', 'http://localhost:9797/documents/doc1/cellspace/c1');
+req.setRequestHeader('Content-type', 'application/json');
+req.send(JSON.stringify({
+  type : "CellSpace",
+  docId : "doc1" ,
+  parentId : "psf1",
+  id : "c1",
+  geometry : {
+    "type" : "Solid",
+       coordinates : "SOLID (( ((0 0 0, 0 1 0, 1 1 0, 1 0 0, 0 0 0)), ((0 0 0, 0 1 0, 0 1 1, 0 0 1, 0 0 0)), ((0 0 0, 1 0 0, 1 0 1, 0 0 1, 0 0 0)), ((1 1 1, 1 0 1, 0 0 1, 0 1 1, 1 1 1)), ((1 1 1, 1 0 1, 1 0 0, 1 1 0, 1 1 1)), ((1 1 1, 1 1 0, 0 1 0, 0 1 1, 1 1 1)) ))",
+       properties : {
+           id : "c1g",
+           type : "wkt"
+  }
+
+}));
+
+req.onreadystatechange = function (e) {
+  if (req.readyState === XMLHttpRequest.DONE) {
+    if(req.status === 200) {
+      console.log(req.responseText);
+    } else {
+      console.log("Error!");
+    }
+  }
+};
+```
 ###### URL
 
 `/documents/:docId/cellspace/:id`
@@ -386,6 +460,23 @@ $ PUT http://localhost:9797/documents/doc1/cellspace/c1
 #### 5. DELETE
 
 This request removes CellSpace "c1" at the server.
+
+###### Example code with Javascript
+```
+var req = new XMLHttpRequest();
+req.open('DELETE', 'http://localhost:9797/documents/doc1/cellspace/c1');
+req.send();
+
+req.onreadystatechange = function (e) {
+  if (req.readyState === XMLHttpRequest.DONE) {
+    if(req.status === 204) {
+      console.log(req.responseText);
+    } else {
+      console.log("Error!");
+    }
+  }
+};
+```
 
 ###### URL
 
