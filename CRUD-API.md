@@ -49,17 +49,24 @@ Follow the tutorial with copying the rest under the try statement.
 ###### Create the complex features
 
 ```
+    /*
+    Create IndoorFeatures instance
+    */
     edu.pnu.stem.dao.IndoorFeaturesDAO.createIndoorFeatures(map, "if1", "indoorfeatures","testdata" , null, "pf1");
+
+    // Create a list of CellSpaceMember and add the id of CellSpaces.
     List<String>cellspacemember = new ArrayList<String>();
     cellspacemember.add("c1");
+
+    // Create a list of CellSpaceBoundaryMember and add the id of CellSpaceBoundarys.
     List<String>cellspaceboundarymember = new ArrayList<String>();
     cellspaceboundarymember.add("csb1");
 
+    /*
+    Create PrimalSpaceFeatures instance
+    */
     edu.pnu.stem.dao.PrimalSpaceFeaturesDAO.createPrimalSpaceFeatures(map, "if1", "pf1", null,
     null,cellspacemember,cellspaceboundarymember);
-
-    List<String>partialboundedby = new ArrayList<String>();
-    partialboundedby.add("csb1");
 
 ```
 
@@ -77,19 +84,24 @@ Before create the geometry instances the below instances need to be declared.
 
 After parsing WKT geometry via WKTReader3D, it is needed to set the identifier of the geometry instance.
 Things to note :
-* JTS geometry doesn't have the identifier. InFactory supports the function to set the indentifier at the geometry instance
+* To change WKT string to JTS geometry, use `read()` of WKTReader3D.
+* JTS geometry doesn't have the identifier. InFactory supports the function to set the indentifier at the geometry instance. Use `edu.pnu.stem.util.GeometryUtil.setMetadata()`.
 
 ```
     /*
+    Create the CellSpace feature instance
+    */
+
+    /*
     Create the JTS Solid geometry by parsing WKT String
     */
-    String wktsolid = "SOLID (( ((0 0 0, 0 1 0, 1 1 0, 1 0 0, 0 0 0)), ((0 0 0, 0 1 0, 0 1 1, 0 0 1, 0 0 0)), ((0 0 0, 1 0 0, 1 0 1, 0 0 1, 0 0 0)), ((1 1 1, 1 0 1, 0 0 1, 0 1 1, 1 1 1)), ((1 1 1, 1 0 1, 1 0 0, 1 1 0, 1 1 1)), ((1 1 1, 1 1 0, 0 1 0, 0 1 1, 1 1 1)) ))"; //WKT String
+    String wktsolid = "SOLID (( ((0 0 0, 0 1 0, 1 1 0, 1 0 0, 0 0 0)), ((0 0 0, 0 1 0, 0 1 1, 0 0 1, 0 0 0)), ((0 0 0, 1 0 0, 1 0 1, 0 0 1, 0 0 0)), ((1 1 1, 1 0 1, 0 0 1, 0 1 1, 1 1 1)), ((1 1 1, 1 0 1, 1 0 0, 1 1 0, 1 1 1)), ((1 1 1, 1 1 0, 0 1 0, 0 1 1, 1 1 1)) ))";  // WKT string of Solid
     Geometry cg1 = wktReader.read(wktsolid); // WKT reader returns JTS geometry instance
     edu.pnu.stem.util.GeometryUtil.setMetadata(cg1, "id", "cg1"); //Set the identifier to the geometry data
 
-    /*
-    Create the CellSpace feature instance
-    */
+    // Create a list of partialBoundedBy
+    List<String>partialboundedby = new ArrayList<String>();
+    partialboundedby.add("csb1");
 
     edu.pnu.stem.dao.CellSpaceDAO.createCellSpace(map, "pf1", "c1", null, null, cg1, null, partialboundedby);
 ```
@@ -115,11 +127,29 @@ InFactory changes IndoorGMLMap class instances into the xml document. The below 
 edu.pnu.stem.binder.Mashaller.marshalDocument(null, Container.getDocument("doc1"));
 ```
 
-Full example code is here : [link]()
+Full example code is here : [link](https://github.com/STEMLab/InFactory/blob/dev/igml-api/src/test/java/edu/pnu/stem/testForCRUD.java)
 
 #### Update
 
+The feature already created can be updated by the update function.
+The below code is to update the CellSpace feature. This example update new name and description of the feature. The parameters are same with those of the create function.
+  * The update functions in InFactory support fully-patched. 
+
+```
+edu.pnu.stem.dao.CellSpaceDAO.updateCellSpace(map, "pf1", "c1", "room1", "bedroom", cg1, null, partialboundedby);
+```
 
 #### READ
 
+The read function returns the feature class instances which are defined in InFactory.
+
+```
+edu.pnu.stem.dao.CellSpaceDAO.readCellSpace(map, "c1");
+```
+
 #### DELETE
+
+Same as that of the read function.
+```
+edu.pnu.stem.dao.CellSpaceDAO.deleteCellSpace(map,"c1");
+```
