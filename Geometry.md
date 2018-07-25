@@ -5,6 +5,8 @@ IndoorGML follows the model of ISO19107. But for easy development, InFactory use
 
 But SFM doesn't support three dimensional geometry such as Solid. So we extended SFM to support this kinds of geometry. So we extended the geometry model using the multipolygon of SFM. Refer the below picture.
 
+![the Simple Feature Model](./sfg.PNG)
+
 Well-Known Text
 ---------------
 
