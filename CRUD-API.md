@@ -133,7 +133,7 @@ Full example code is here : [link](https://github.com/STEMLab/InFactory/blob/dev
 
 The feature already created can be updated by the update function.
 The below code is to update the CellSpace feature. This example update new name and description of the feature. The parameters are same with those of the create function.
-  * The update functions in InFactory support fully-patched. 
+  * The update functions in InFactory support fully-patched.
 
 ```
 edu.pnu.stem.dao.CellSpaceDAO.updateCellSpace(map, "pf1", "c1", "room1", "bedroom", cg1, null, partialboundedby);

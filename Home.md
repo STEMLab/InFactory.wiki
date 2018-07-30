@@ -1,4 +1,22 @@
 What is InFactory?
 ==================
 
-InFactory is a system that can easily construct IndoorGML using indoor spatial data of users. InFactory can easily create and modify IndoorGML based on Restful API. It is possible to generate attributes and geometry data of each element of IndoorGML by inputting these information to InFactory in simple JSON format.
+## Purpose of InFactoy
+
+InFactory is a RESTful API server that constructs [IndoorGML](http://www.opengeospatial.org/standards/indoorgml) documents using indoor spatial data of users based on Restful API. It is possible to generate the data of the attributes and geometry data of each element in IndoorGML by sending these information to InFactory in simple JSON format.
+
+![InFactoryIntro](./InFactory_intro.PNG)
+
+IndoorGML is a standard of Open Geospatial Consortium for expressing indoor space data in XML document. Before implementation of InFactory, IndoorGML document is hard to create because of the encoding of XML and understanding the schema of IndoorGML. InFactory solves those problem to support user to create IndoorGML easily.  
+
+
+## Usage
+
+* Local RESTful-server
+  InFactory can be used as a stand-alone server in local. Any client program which can send the HTTP requests methods to a server can use InFactory server to create a IndoorGML document.
+* [InEditor](https://github.com/STEMLab/InEditor)
+  This is a Web-based IndoorGML 2D graphic editor. InEditor uses InFactory by sending the requests which holds the editing results of IndoorGML elements to the server and get the result as a IndoorGML document. You can check how to use InEditor with InFactory by the [Demo](https://www.youtube.com/watch?v=eW2Tpq2Yk_c&feature=youtu.be).
+
+## Reference
+
+* Jeong, Hyemi, Hyung-gyu Ryoo, and Ki-Joune Li. "INFACTORY: A RESTFUL API SERVER FOR EASILY CREATINGINDOORGML." International Archives of the Photogrammetry, Remote Sensing & Spatial Information Sciences 42 (2018).
