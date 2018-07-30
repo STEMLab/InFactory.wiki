@@ -2,6 +2,8 @@ InFactory has own data structure for saving IndoorGML efficiently. "Feature Clas
 
 ### The feature class of InFactory
 
+##### The complex feature class of IndoorGML and the implementation of that in InFactory
+
 ![umlofIndoorGML](./uml.PNG)
 
 The structure of IndoorGML document is hirarchical because of the association relationship between IndoorGML complex features. Before implemting of InFactory, the hirarchical order of the elements needed to be considered when creating IndoorGML document. But InFactory accepts the data of the IndoorGML document in any order. InFactory only loads the necessary IndoorGML element data in order of the hierarchy when it makes up IndoorGML XML document.

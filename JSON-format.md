@@ -24,14 +24,14 @@ JSON formats of the complex features of IndoorGML
 ```
 
 {
-   “type" : "IndoorFeatures",
-   “id" : “if1",
-   “docId" : “doc1",
-   “properties" : {
-      "name" : "indoorfeatures1",
-      "description": “blah blah blah",
-      "primalspacefeatures" : "psf1",
-      "multilayeredgraph" : "mlg1"
+   “type" : "IndoorFeatures", // describe the type of the class
+   “id" : “if1", // the identifier of the feature
+   “docId" : “doc1", // the document id where the feature exists  
+   “properties" : { // the attributes of the feature will be placed
+      "name" : "indoorfeatures1", // the name of this feature
+      "description": “blah blah blah", // the description of this feature
+      "primalspacefeatures" : "psf1", // the attribute named 'primalSpaceFeatures' - the identifier which this feature refers to
+      "multilayeredgraph" : "mlg1" // the attribute named 'multiLayeredGraph' - the identifier which this feature refers to
    }
 }
 
@@ -49,7 +49,13 @@ JSON formats of the complex features of IndoorGML
       "name" : "indoorfeatures1",
       "description": “blah blah blah",
       "cellSpaceMember" : ["c1","c2"],
+      // the attribute named 'cellSpaceMember'
+      // - the array of the identifiers of the CellSpace features
+      // which this feature refers to
       "cellSpaceBoundaryMember" : ["cb1", "cb2"]
+      // the attribute named 'cellSpaceBoundaryMember'
+      // - the array of the identifiers of the CellSpaceBoundary features
+      // which this feature refers to
    }
 }
 
@@ -83,12 +89,15 @@ JSON formats of the complex features of IndoorGML
    “parentId" : “psf1",
    “docId" : “doc1",
    “geometry" : {
+     // the data of the attribute 'cellspaceGeometry' will be described at here
+     // the type of the geometry
       “type" : “Solid|Surface",
       “coordinates" : [] | “wkt",
+    // the data of the geometry need to be described in WKT String
       “properties" : {
-         “id" : “cg1",
-         “extrude" : “true|false",
-         “height" : “1",
+    // the data of the attribute of 'cellspaceGeometry' will be described at here
+    // the identifier of the geometry feature
+         “id" : “cg1"
       }
    },
    “properties" : {
