@@ -3,14 +3,14 @@ Simple Feature Model
 
 IndoorGML follows the model of ISO19107. But for easy development, InFactory uses Simple Feature Model(SFM)(http://www.opengeospatial.org/standards/sfa) for representing the geometry of CellSpace, CellSpaceBoundary, State, and Transition.
 
-But SFM doesn't support three dimensional geometry such as Solid. So we extended SFM to support this kinds of geometry. So we extended the geometry model using the multipolygon of SFM. Refer the below picture.
+But SFM doesn't support three dimensional geometry such as Solid. SFM is extended to support this kinds of geometry using the multipolygon of SFM. Refer the below picture.
 
 ![the Simple Feature Model](./sfg.PNG)
 
 Well-Known Text
 ---------------
 
-In the JSON format, the geometry of indoor space is represented by Well-Known Text(WKT)(http://www.opengeospatial.org/standards/wkt-crs).
+In the JSON format used in InFactory, the geometry of indoor space is represented by Well-Known Text(WKT)(http://www.opengeospatial.org/standards/wkt-crs).
 
 **Attention** WKT doesn't support Solid and 3D coordinates, so we extended this model for expressing Solid using MultiPolygon of WKT and JTS library. This is the example of CellSpace which geometry is expressed using extended WKT.
 
@@ -65,6 +65,8 @@ Example of the geometry data
 
 ### CellSpace
 
+CellSpace has three dimensional or two dimensional geometry optionally. 
+
 #### geometry3D
 
 ```
@@ -108,6 +110,8 @@ Example of the geometry data
 ```
 
 ### CellSpaceBoundary
+
+CellSpaceBoundary has three dimensional or two dimensional geometry optionally.
 
 #### geometry3D
 
