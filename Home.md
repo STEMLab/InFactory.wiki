@@ -13,9 +13,11 @@ IndoorGML is a standard of Open Geospatial Consortium for expressing indoor spac
 ## Usage
 
 * Local RESTful-server
-  InFactory can be used as a stand-alone server in local. Any client program which can send the HTTP requests methods to a server can use InFactory server to create a IndoorGML document.
+  
+InFactory can be used as a stand-alone server in local. Any client program which can send the HTTP requests methods to a server can use InFactory server to create a IndoorGML document.
 * [InEditor](https://github.com/STEMLab/InEditor)
-  This is a Web-based IndoorGML 2D graphic editor. InEditor uses InFactory by sending the requests which holds the editing results of IndoorGML elements to the server and get the result as a IndoorGML document. You can check how to use InEditor with InFactory by the [Demo](https://www.youtube.com/watch?v=eW2Tpq2Yk_c&feature=youtu.be).
+  
+This is a Web-based IndoorGML 2D graphic editor. InEditor uses InFactory by sending the requests which holds the editing results of IndoorGML elements to the server and get the result as a IndoorGML document. You can check how to use InEditor with InFactory by the [Demo](https://www.youtube.com/watch?v=eW2Tpq2Yk_c&feature=youtu.be).
 
 ## References
 
