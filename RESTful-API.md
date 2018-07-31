@@ -1,7 +1,7 @@
 Introduction
 ------------
 
-User can use InFactory regardless of the development environment via RESTful API of InFactory. RESTful API is based on CRUD function on IndoorGML complex features. Users can create IndoorGML by writing their own indoor space information according to the predefined JSON(Javascript Object Notation) based form.
+The users can use InFactory regardless of the development environment via RESTful API of InFactory. RESTful API is based on CRUD function on IndoorGML complex features. Users can create IndoorGML by writing their own indoor space information according to the predefined JSON(Javascript Object Notation) based form.
 
 JSON format
 -----------
@@ -26,7 +26,7 @@ First of all, the users need to implement their own client program which sends H
 
 
 #### 1. How to run InFactory server
-After installing Infactory as explained in [Readme](https://github.com/STEMLab/InFactory/blob/master/README.md), 
+After installing Infactory as explained in [Readme](https://github.com/STEMLab/InFactory/blob/master/README.md),
 you have to make InFactory server ready to receive the HTTP requests from your client.
 
 ```
@@ -39,10 +39,11 @@ You can create an IndoorGML document by sending a set of HTTP requests to the In
 * Step 1: Creating IndoorGML document (POST request)
 * Step 2: Creating IndoorGML Features (POST request)
 * Step 3: Downloading IndoorGML document (GET request)
-Each step of the procedure is explained below.
+
+The detail for step 1 and 2 is described at the section 3.POST and the detail for step 3 is described at the section 4.GET.
 
 #### 3. POST
-First of all, you have to give the name of IndoorGML document as a URL, for example, `http://localhost:9797/documents/doc1`. Although the users of InFactory do not need to care the sequence of feature creations and the IndoorGML class hierarchy, the key features shown in figure 1 should not be missing anyway. 
+First of all, you have to give the name of IndoorGML document as a URL, for example, `http://localhost:9797/documents/doc1`. Although the users of InFactory do not need to care the sequence of feature creations and the IndoorGML class hierarchy, the key features shown in figure 1 should not be missing anyway.
 ```
 IndoorFeatures
               |-> PrimalSpaceFeatures
@@ -54,7 +55,7 @@ IndoorFeatures
 ```
 Figure 1. Basic IndoorGML Hierarchical Structure
 
-When the user sends GET request to the InFactory server, it generates the IndoorGML document by arranging the hierarchical structure of the document. 
+When the users send GET request to the InFactory server, the server generates the IndoorGML document by arranging the hierarchical structure of the document.
 
 ###### Example code with Javascript
 
@@ -77,10 +78,10 @@ req.onreadystatechange = function (e) {
 };
 ```
 
-##### 2.1. Create Document
+##### 3.1.  Create Document
 
-First of all, It is needed to create a document
-
+Before creating the features of IndoorGML, the users need to create the instance of IndoorGML document at the server of InFactory first.
+When the server of InFactory creats the IndoorGML document, the identifier of the document is needed. Usually the name of the IndoorGML document is used as the identifier of the document.  
 
 ###### URL
 
@@ -98,6 +99,7 @@ $ POST http://localhost:9797/documents/doc1
 
 -	Content-Type : "application/json"
 -	Accept : "application/json"
+- The content of the body
 
 ```
 {
@@ -110,11 +112,11 @@ $ POST http://localhost:9797/documents/doc1
 -	Status : 201 created / 404 NOT FOUND
 -	Content-Type : None
 
-##### 2.2. Create Indoorfeatures
+##### 3.2. Create Indoorfeatures
 
-Next, the Indoorfeatures feature can be created by sending the below request to the server.
-
-InFactory support unordered creation of the feature in IndoorGML.
+After the instance of the IndoorGML document is created at the server of InFactory, the features including Indoorfeatures feature can be created.
+In this part, how to send the request for creating IndoorFeatures will be described.
+The other features such as PrimalSpaceFeatures and CellSpace can be created similar with creating Indoorfeatures. The example of creating those two types of features are also introduced at the section 3.3 and 3.4.
 
 ###### URL
 
@@ -132,7 +134,7 @@ $ POST http://localhost:9797/documents/doc1/indoorfeatures/if1
 
 -	Content-Type : "application/json"
 -	Accept : "application/json"
-
+- The content of the body
 ```
 {
     "docId":"doc1", //the id of the document which this elements are contained.
@@ -145,7 +147,7 @@ $ POST http://localhost:9797/documents/doc1/indoorfeatures/if1
 -	Status : 201 created / 404 NOT FOUND
 -	Content-Type : None
 
-##### 2.3. Create PrimalSpaceFeatures
+##### 3.3. Create PrimalSpaceFeatures
 
 ###### URL
 
@@ -163,7 +165,7 @@ $ POST http://localhost:9797/documents/doc1primalspacefeatures/pf1
 
 -	Content-Type : "application/json"
 -	Accept : "application/json"
-
+- The content of the body
 ```
 {
     "docId":"doc1",
@@ -177,7 +179,7 @@ $ POST http://localhost:9797/documents/doc1primalspacefeatures/pf1
 -	Status : 201 created / 404 NOT FOUND
 -	Content-Type : None
 
-##### 2.4. Create CellSpace
+##### 3.4. Create CellSpace
 
 ###### URL
 
@@ -195,7 +197,7 @@ $ POST http://localhost:9797/documents/doc1/cellspace/c1
 
 -	Content-Type : "application/json"
 -	Accept : "application/json"
-
+- The content of the body
 ```
 {
     "docId":"doc1",
@@ -217,7 +219,11 @@ $ POST http://localhost:9797/documents/doc1/cellspace/c1
 -	Status : 201 created / 404 NOT FOUND
 -	Content-Type : None
 
-#### 3. GET
+#### 4. GET
+
+After creating the IndoorGML document, the users can download the document by the InFactory server.
+Or the users can get each features of IndoorGML elements.
+In this section, how to get the IndoorGML document and the single CellSpace features.
 
 ###### Example code of Javascript
 
@@ -239,9 +245,9 @@ req.onreadystatechange = function (e) {
 ```
 
 
-##### 3.1. GET documents
+##### 4.1. GET documents
 
-The request is sent as the below.
+When the users send this request to the InFactory server then the server return the XML document. If there is schema error at the data in the server, then the predefined error will be returned.
 
 ###### URL
 
@@ -374,8 +380,12 @@ $ GET http://localhost:9797/documents/doc1/
 </IndoorFeatures>
 
 ```
+Figure 2. the XML document received as the result of the GET request.
 
-##### 3.2. GET CellSpace
+##### 4.2. GET CellSpace
+
+When the server of InFactory receives the request which asks the server to return the feature of IndoorGML, the server will return the data of the feature in the JSON format defined at [JSON format](https://github.com/STEMLab/InFactory/wiki/JSON-format).
+
 
 ###### URL
 
@@ -414,10 +424,12 @@ $ GET http://localhost:9797/documents/doc1/cellspace/c1
     }
 }
 ```
+Figure 3. The JSON data of the CellSpace feature received as the result of the request.
 
-#### 4. PUT
+#### 5. PUT
 
-InFactory changes the contents of the existing features fully when Infactory receives "PUT" request.
+The server of InFactory fully updates the contents of the existing features when the server receives the request.
+The users need to write full content of the feature when the users send PUT request to the server.
 
 ###### Example code of Javascript
 
@@ -466,6 +478,7 @@ $ PUT http://localhost:9797/documents/doc1/cellspace/c1
 
 -	Content-Type : "application/json"
 -	Accept : "application/json"
+- The content of the body
 
 ```
 {
@@ -488,9 +501,11 @@ $ PUT http://localhost:9797/documents/doc1/cellspace/c1
 -	Status : 201 CREATED / 404 NOT FOUND
 -	Content-Type : None
 
-#### 5. DELET
+#### 6. DELETE
 
-This request removes CellSpace "c1" at the server.
+When the server of InFactory receives this request for deleting the document, then the document is deleted fully.
+If the server receives this request for deleting the feature in IndoorGML, then the feature is deleted fully.
+This example removes CellSpace "c1" at the server.
 
 ###### Example code with Javascript
 ```
