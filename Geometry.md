@@ -16,6 +16,8 @@ In the JSON format used in InFactory, the geometry of indoor space is represente
 
 ### Solid
 
+![the example of Solid](./solidex.PNG)
+
 Original WKT doesn't support Solid. This is extended format for Solid. Solid is used for describing three dimensional geometry of CellSpace in three dementional space.
 
 ```
@@ -29,13 +31,17 @@ SOLID ((((0.0 0.0 0.0, 2.0 0.0 0.0, 2.0 -2.0 0.0, 0.0 -2.0 0.0, 0.0 0.0 0.0)),
 
 ### Surface
 
-We match Surface in IndoorGML to Polygon in WKT. This is used for representing the two dimensional geometry of CellSpace or three dimensional geometry of CellSpaceBoundary.
+![the example of Surface](./polyex.PNG)
+
+ Surface is matched to Polygon in WKT. This is used for representing the two dimensional geometry of CellSpace or three dimensional geometry of CellSpaceBoundary.
 
 ```
 POLYGON ((30 10 10, 40 40 10, 20 40 10, 10 20 10, 30 10 10))
 ```
 
 ### Surface with hole or multiSurface
+
+![the example of Surface with hole](./polywithhex.PNG)
 
 In IndoorGML, there are some cases which need to use Surface with holes. Holes are represented in several Polygon in same way of single Surface.
 
@@ -46,6 +52,8 @@ POLYGON ((35 10 10, 45 45 10, 15 40 10, 10 20 10, 35 10 10),
 
 ### LineString
 
+![the example of LineString](./linex.PNG)
+
 LineString in IndoorGML is matched to LineString in WKT. This is used for representing two dimensional geometry of CellSpaceBoundary or the geometry of Transition.
 
 ```
@@ -53,6 +61,8 @@ LINESTRING (30 10 10, 10 30 10, 40 40 5)
 ```
 
 ### Point
+
+![the example of Point](./pointex.PNG)
 
 DirectPosition in IndoorGML is matched to Point in WKT. This is used for representing the geometry of State.
 
@@ -65,7 +75,7 @@ Example of the geometry data
 
 ### CellSpace
 
-CellSpace has three dimensional or two dimensional geometry optionally. 
+CellSpace has three dimensional or two dimensional geometry optionally.
 
 #### geometry3D
 
