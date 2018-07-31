@@ -26,7 +26,7 @@ First of all, the users need to implement their own client program which sends H
 
 
 #### 1. How to run InFactory
-
+After installing InFactory, we can it as following;
 ```
 $ mvn clean install
 $ mvn jetty:run "-Djetty.port=9797"
