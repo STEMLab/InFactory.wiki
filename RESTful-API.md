@@ -25,16 +25,20 @@ First of all, the users need to implement their own client program which sends H
 * DELETE: Request to remove a resource; however, the resource does not have to be removed immediately.
 
 
-#### 1. How to run InFactory
-After installing InFactory, we can it as following;
+#### 1. How to run InFactory server
+After installing Infactory as explained in [Readme](https://github.com/STEMLab/InFactory/blob/master/README.md), 
+you have to make InFactory server ready to receive the HTTP requests from your client.
+
 ```
 $ mvn clean install
 $ mvn jetty:run "-Djetty.port=9797"
 ```
 
 #### 2. POST
-
-##### Notes :
+You can create an IndoorGML document by sending a set of POST requests to the InFactory server. The creation process is in general composed of the following steps;
+* Step 1: Creation of IndoorGML document
+* Step 2: Creation of IndoorGML Features
+* Step 3: 
 * The information about a document is needed to be created first.
 * Every request url contains the identifier of the document.
     * example : `http://localhost:9797/documents/doc1`
