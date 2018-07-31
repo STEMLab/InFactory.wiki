@@ -54,6 +54,7 @@ public class CellSpace{
 }
 ```
 This is the detail of the attributes.
+
 **attribute**|**type**|**description**
 :-----:|:-----:|:-----:
 id|string|id of this instance
