@@ -73,7 +73,7 @@ POINT (30 10 10)
 Example of the geometry in IndoorGML
 ----------------------------
 
-###### Notes:
+###### Note:
 * In one IndoorGML document, the dimension of the geometry is needed to be consistent as three dimension or two dimension.
 
 ### CellSpace
