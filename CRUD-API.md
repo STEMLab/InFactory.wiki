@@ -126,7 +126,7 @@ InFactory changes IndoorGMLMap class instances into the xml document.
 The below function helpes to marshall IndoorGMLMap data to the xml document.
 * The function `marshalDocument`'s first parameter means the path where the XML document will be saved.
 * The second parameter means the IndoorGMLMap instance which will be changed into the XML document. By `Container.getDocument(String identifierOfDoc)` the documents are read.
-* If no path is given to this function, then the pop-up window for selecting the path of saving will be appear after creating the XML document of IndoorGML.
+* If no path is given to this function, then the pop-up window for selecting the path of saving will be appeared after creating the XML document of IndoorGML.
 
 ```
 edu.pnu.stem.binder.Mashaller.marshalDocument(null, Container.getDocument("doc1"));
