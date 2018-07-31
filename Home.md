@@ -17,6 +17,11 @@ IndoorGML is a standard of Open Geospatial Consortium for expressing indoor spac
 * [InEditor](https://github.com/STEMLab/InEditor)
   This is a Web-based IndoorGML 2D graphic editor. InEditor uses InFactory by sending the requests which holds the editing results of IndoorGML elements to the server and get the result as a IndoorGML document. You can check how to use InEditor with InFactory by the [Demo](https://www.youtube.com/watch?v=eW2Tpq2Yk_c&feature=youtu.be).
 
-## Reference
+## References
+
+* IndoorGML schemas and documents :
+http://www.opengeospatial.org/standards/indoorgml
+
+* IndoorGML development source and data including in-progress : http://www.indoorgml.net/
 
 * Jeong, Hyemi, Hyung-gyu Ryoo, and Ki-Joune Li. "INFACTORY: A RESTFUL API SERVER FOR EASILY CREATINGINDOORGML." International Archives of the Photogrammetry, Remote Sensing & Spatial Information Sciences 42 (2018).
