@@ -16,7 +16,7 @@ You need to create the document firstly by sending this form to the server.
 
 InFactory supports the unordered creating of the features. Because InFactory only checkes whether all needed features exist or not when InFactory receive "GET" request from the client. So After creating Document, you can freely create the elements.
 
-JSON formats of the complex features of IndoorGML
+The complex features of IndoorGML
 -------------------------------------------------
 
 #### IndoorFeatures

@@ -70,8 +70,11 @@ DirectPosition in IndoorGML is matched to Point in WKT. This is used for represe
 POINT (30 10 10)
 ```
 
-Example of the geometry data
+Example of the geometry in IndoorGML
 ----------------------------
+
+###### Notes:
+* In one IndoorGML document, the dimension of the geometry is needed to be consistent as three dimension or two dimension. 
 
 ### CellSpace
 
@@ -163,6 +166,8 @@ CellSpaceBoundary has three dimensional or two dimensional geometry optionally.
 
 ### State
 
+State uses Point geometry regardless of the dimension.
+
 ```
 {
 	"docId":"doc1",
@@ -182,6 +187,8 @@ CellSpaceBoundary has three dimensional or two dimensional geometry optionally.
 ```
 
 ### Transition
+
+Transition uses LineString geometry regardless of the dimension.
 
 ```
 {

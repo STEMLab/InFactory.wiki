@@ -8,6 +8,8 @@ InFactory has its own data structure for saving IndoorGML efficiently. "Feature 
 
 The structure of IndoorGML document is hirarchical because of the association relationship between IndoorGML complex features. Before implemting of InFactory, the hirarchical order of the elements needed to be considered when creating IndoorGML document. But InFactory accepts the data of the IndoorGML document in any order. InFactory only loads the necessary IndoorGML element data in order of the hierarchy when it makes up IndoorGML XML document.
 
+##### The implementation of the feature class in
+
 The complex features of IndoorGML are implemented as the feature classes of 'feature' module in InFactory. Those points are for the unordered creation of IndoorGML.
 
 * The attribute representing the relationship is represented by the object’s Id.
@@ -20,6 +22,7 @@ By refering the other feature classes as the identifier, it is possible to creat
 * A CellSpace can has a list of CellSpaceBoundary features which are not created yet by `List<String>partialboundedBy` which holds the list of the CellSpaceBoundary features.
 * InFactory only check whethter the features which are refered as the identifier really exist when InFactory generates the IndoorGML document.
 
+###### The example code of the Java class
 The below code is the part of CellSpace feature class in InFactory.
 ```
 public class CellSpace{
@@ -47,3 +50,10 @@ public class CellSpace{
 
 }
 ```
+**attribute**|**type**|**description**
+:-----:|:-----:|:-----:
+id|string|id of this instance
+parentId|string|id of the instance which is PrimalSpaceFeature Type and refers this instance
+duality|string|id of the instance of State Type which has duality relationship with this instance
+geometry|string|id of the instance which hold the geometric data of this instance
+partialboundedBy|array of string|the list of id of CellSpaceBoundary Type which is the boundary of this instance

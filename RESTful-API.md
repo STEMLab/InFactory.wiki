@@ -18,6 +18,14 @@ First of all, user need to implements their own client program which sends HTTP 
 
 ### Quick Start
 
+#### Terms
+   At each terms, there is the link which refers the position of the term in this page.
+* [POST](#POST) : Request to create a new entity including a document and the features in IndoorGML
+* [GET](#GET) :  Retrieve information from InFactory server.
+* [PUT](#PUT) : Request to update the existed entity. InFactory support fully-patched Update.
+* [DELETE](#DELETE) : Request that a resource be removed; however, the resource does not have to be removed immediately.
+
+
 #### 1. How to run InFactory
 
 ```
@@ -25,14 +33,14 @@ $ mvn clean install
 $ mvn jetty:run "-Djetty.port=9797"
 ```
 
-#### 2. POST
+#### 2. POST {#POST}
 
 ##### Notes :
 * The information about a document is needed to be created first.
 * Every request url contains the identifier of the document.
     * example : `http://localhost:9797/documents/doc1`
 * InFactory accepts the http request **regardless of the tree structure of IndoorGML** for convenience. But just for easy memorization of what is created or not, here are some examples of some data flows that can be refered.
-  * example : If a State feature is created first, then all the other features such as SpaceLayers, SpaceLayer, Nodes can be created later than the State, but until right before sending the GET request of the document, those features are needed to be created. 
+  * example : If a State feature is created first, then all the other features such as SpaceLayers, SpaceLayer, Nodes can be created later than the State, but until right before sending the GET request of the document, those features are needed to be created.
 ```
 IndoorFeatures
               |-> PrimalSpaceFeatures
@@ -205,7 +213,7 @@ $ POST http://localhost:9797/documents/doc1/cellspace/c1
 -	Status : 201 created / 404 NOT FOUND
 -	Content-Type : None
 
-#### 3. GET
+#### 3. GET {#GET}
 
 ###### Example code of Javascript
 
@@ -403,7 +411,7 @@ $ GET http://localhost:9797/documents/doc1/cellspace/c1
 }
 ```
 
-#### 4. PUT
+#### 4. PUT {#PUT}
 
 InFactory changes the contents of the existing features fully when Infactory receives "PUT" request.
 
@@ -476,7 +484,7 @@ $ PUT http://localhost:9797/documents/doc1/cellspace/c1
 -	Status : 201 CREATED / 404 NOT FOUND
 -	Content-Type : None
 
-#### 5. DELETE
+#### 5. DELETE {#DELETE}
 
 This request removes CellSpace "c1" at the server.
 
