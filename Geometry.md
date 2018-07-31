@@ -5,7 +5,7 @@ IndoorGML follows the model of ISO19107. But for easy development, InFactory use
 
 But SFM doesn't support three dimensional geometry such as Solid. SFM is extended to support this kinds of geometry using the multipolygon of SFM. Refer the below picture.
 
-![the Simple Feature Model](./sfg.PNG)
+![the Simple Feature Model](./sfg_edit.PNG)
 
 Well-Known Text
 ---------------
@@ -74,7 +74,7 @@ Example of the geometry in IndoorGML
 ----------------------------
 
 ###### Notes:
-* In one IndoorGML document, the dimension of the geometry is needed to be consistent as three dimension or two dimension. 
+* In one IndoorGML document, the dimension of the geometry is needed to be consistent as three dimension or two dimension.
 
 ### CellSpace
 

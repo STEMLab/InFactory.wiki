@@ -1,26 +1,27 @@
 InFactory has its own data structure for saving IndoorGML efficiently. "Feature Class" holds the data of the elements of IndoorGML. When InFactory creates a IndoorGML document, InFactory use JAXB. JAXB helps binding process between xml elements and Java instances.
 
 ### The feature class of InFactory
+The structure of IndoorGML document is hirarchical because of the association relationship between IndoorGML complex features. This structure needs to be considered when the IndoorGML document is created.
+But InFactory accepts the data of the IndoorGML document in any order. This is possible because of those two points :
+  1) The child element can reach to the parent element by the attribute `parentId`
+  2) Every association is refered by the identifier of the refered feature, not by the real class instance.  
+![new data structure](./datastructure.PNG)
 
-##### The complex feature class of IndoorGML and the implementation of that in InFactory
+The upper picture describe original hirarchical structure in IndoorGML simply. Originally there is only down-side associations at the structure. The yellow lines mean the role of `parentId` in this structure.
 
-![umlofIndoorGML](./uml.PNG)
+By those points, unordered creation of the feature becomes possible in InFactory.
 
-The structure of IndoorGML document is hirarchical because of the association relationship between IndoorGML complex features. Before implemting of InFactory, the hirarchical order of the elements needed to be considered when creating IndoorGML document. But InFactory accepts the data of the IndoorGML document in any order. InFactory only loads the necessary IndoorGML element data in order of the hierarchy when it makes up IndoorGML XML document.
 
-##### The implementation of the feature class in
+##### The implementation of the feature class
 
-The complex features of IndoorGML are implemented as the feature classes of 'feature' module in InFactory. Those points are for the unordered creation of IndoorGML.
-
-* The attribute representing the relationship is represented by the object’s Id.
-
-* The attribute `parentId` refers the id of parent element in the hirarchical structure. By this, the child elements can find the parent element.
-
-By refering the other feature classes as the identifier, it is possible to create the elements regardless of the order. So the below situations become possible.
+The complex features of IndoorGML are implemented as the feature classes of 'feature' module in InFactory.
+There are possible examples when creating the features.
 * A CellSpace feature can be created without a State feature which has duality relationship with this feature.  
-* A CellSpace can reach to the PrimalSpaceFeatures by `parentId`.
-* A CellSpace can has a list of CellSpaceBoundary features which are not created yet by `List<String>partialboundedBy` which holds the list of the CellSpaceBoundary features.
-* InFactory only check whethter the features which are refered as the identifier really exist when InFactory generates the IndoorGML document.
+* A CellSpace feature can reach to the PrimalSpaceFeatures by `parentId`.
+* A CellSpace feature can have a list of CellSpaceBoundary features which are not created yet by `List<String>partialboundedBy` which holds the list of the CellSpaceBoundary features.
+
+**Note:**
+InFactory only checkes whether the identifiers the associations hold really exist when InFactory generates the IndoorGML document.
 
 ###### The example code of the Java class
 The below code is the part of CellSpace feature class in InFactory.
@@ -50,6 +51,7 @@ public class CellSpace{
 
 }
 ```
+This is the detail of the attributes.
 **attribute**|**type**|**description**
 :-----:|:-----:|:-----:
 id|string|id of this instance
