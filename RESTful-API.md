@@ -21,8 +21,8 @@ First of all, the users need to implement their own client program which sends H
 #### Terms
 * POST: Request to create a new entity including a document and the features in IndoorGML
 * GET:  Retrieve information from InFactory server.
-* PUT: Request to update the existed entity. InFactory support fully-patched Update.
-* DELETE: Request that a resource be removed; however, the resource does not have to be removed immediately.
+* PUT: Request to update the existing entity. InFactory supports fully-patched Update.
+* DELETE: Request to remove a resource; however, the resource does not have to be removed immediately.
 
 
 #### 1. How to run InFactory
