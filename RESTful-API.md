@@ -6,7 +6,7 @@ User can use InFactory regardless of the development environment via RESTful API
 JSON format
 -----------
 
-All IndoorGML complex features can be represented by this JSON format. Those are described at the other page. [JSON-format](https://github.com/STEMLab/InFactory/wiki/RESTful-API)
+All IndoorGML complex features can be represented by this JSON format. The details are described at [JSON-format](https://github.com/STEMLab/InFactory/wiki/RESTful-API)
 
 How to use
 ----------
@@ -26,6 +26,21 @@ $ mvn jetty:run "-Djetty.port=9797"
 ```
 
 #### 2. POST
+
+##### Notes :
+* The information about a document is needed to be created first.
+* Every request url contains the identifier of the document.
+    * example : `http://localhost:9797/documents/doc1`
+* InFactory accepts the http request **regardless of the tree structure of IndoorGML** for convenience. But just for easy memorization of what is created or not, here are some examples of some data flows that can be refered. If a State feature is created first, then all the other features such as SpaceLayers, SpaceLayer
+```
+IndoorFeatures
+              |-> PrimalSpaceFeatures
+                                    |-> CellSpace
+                                    |-> CellSpaceBoundary
+              |-> MultiLayeredGraph -> SpaceLayers -> SpaceLayer
+                                                                |-> Nodes -> State
+                                                                |-> Edges -> Transition
+```
 
 
 ###### Example code with Javascript
