@@ -1,11 +1,11 @@
 * [Home](https://github.com/STEMLab/InFactory/wiki)
 
-**Functions of InFactory**
+**Quick Start**
 *  [RESTful API](https://github.com/STEMLab/InFactory/wiki/RESTful-API)
 * [CRUD API](https://github.com/STEMLab/InFactory/wiki/CRUD-API)
 
 
-**Data in InFactory**
+**Advanced**
 * [Data Structure](https://github.com/STEMLab/InFactory/wiki/Date-Structure)
 * [Geometry](https://github.com/STEMLab/InFactory/wiki/Geometry)
 * [JSON format](https://github.com/STEMLab/InFactory/wiki/JSON-format)
