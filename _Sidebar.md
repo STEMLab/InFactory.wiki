@@ -6,6 +6,6 @@
 
 
 **Advanced**
-* [Data Structure](https://github.com/STEMLab/InFactory/wiki/Date-Structure)
+* [Feature class](https://github.com/STEMLab/InFactory/wiki/Feature-class)
 * [Geometry](https://github.com/STEMLab/InFactory/wiki/Geometry)
 * [JSON format](https://github.com/STEMLab/InFactory/wiki/JSON-format)
