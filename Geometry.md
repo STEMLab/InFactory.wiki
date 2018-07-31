@@ -31,7 +31,7 @@ SOLID ((((0.0 0.0 0.0, 2.0 0.0 0.0, 2.0 -2.0 0.0, 0.0 -2.0 0.0, 0.0 0.0 0.0)),
 
 ### Surface
 
-![the example of Surface](./polyex.PNG)
+![the example of Surface](./polyex.png)
 
  Surface is matched to Polygon in WKT. This is used for representing the two dimensional geometry of CellSpace or three dimensional geometry of CellSpaceBoundary.
 
@@ -41,7 +41,7 @@ POLYGON ((30 10 10, 40 40 10, 20 40 10, 10 20 10, 30 10 10))
 
 ### Surface with hole or multiSurface
 
-![the example of Surface with hole](./polywithhex.PNG)
+![the example of Surface with hole](./polywithhex.png)
 
 In IndoorGML, there are some cases which need to use Surface with holes. Holes are represented in several Polygon in same way of single Surface.
 
@@ -52,7 +52,7 @@ POLYGON ((35 10 10, 45 45 10, 15 40 10, 10 20 10, 35 10 10),
 
 ### LineString
 
-![the example of LineString](./linex.PNG)
+![the example of LineString](./linex.png)
 
 LineString in IndoorGML is matched to LineString in WKT. This is used for representing two dimensional geometry of CellSpaceBoundary or the geometry of Transition.
 
@@ -62,7 +62,7 @@ LINESTRING (30 10 10, 10 30 10, 40 40 5)
 
 ### Point
 
-![the example of Point](./pointex.PNG)
+![the example of Point](./pointex.png)
 
 DirectPosition in IndoorGML is matched to Point in WKT. This is used for representing the geometry of State.
 

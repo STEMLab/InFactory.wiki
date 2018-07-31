@@ -31,7 +31,8 @@ $ mvn jetty:run "-Djetty.port=9797"
 * The information about a document is needed to be created first.
 * Every request url contains the identifier of the document.
     * example : `http://localhost:9797/documents/doc1`
-* InFactory accepts the http request **regardless of the tree structure of IndoorGML** for convenience. But just for easy memorization of what is created or not, here are some examples of some data flows that can be refered. If a State feature is created first, then all the other features such as SpaceLayers, SpaceLayer
+* InFactory accepts the http request **regardless of the tree structure of IndoorGML** for convenience. But just for easy memorization of what is created or not, here are some examples of some data flows that can be refered.
+  * example : If a State feature is created first, then all the other features such as SpaceLayers, SpaceLayer, Nodes can be created later than the State, but until right before sending the GET request of the document, those features are needed to be created. 
 ```
 IndoorFeatures
               |-> PrimalSpaceFeatures
