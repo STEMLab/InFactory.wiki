@@ -1,4 +1,4 @@
-InFactory provides the Java library which does CRUD(Create, Read, Update, Delete) on IndoorGML features. In this section the basic rules of using CRUD will be described. More detail on the library such as the name of functions or the specifications of parameters of functions will be explained at  JavaDoc. The meaning of each 'string' type-not real class type of the feature class-parameters of CRUD function is at [link]()
+InFactory provides the Java library which does CRUD(Create, Read, Update, Delete) on IndoorGML features. In this section the basic rules of using CRUD will be described. More detail on the library such as the name of functions or the specifications of parameters of functions will be explained at  JavaDoc. The meaning of each 'string' type-not real class type of the feature class-parameters of CRUD function is at [Feature Class](https://github.com/STEMLab/InFactory/wiki/Feature-class)
 
 #### CREATE
 

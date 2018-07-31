@@ -22,11 +22,13 @@ This is a Web-based IndoorGML 2D graphic editor. InEditor uses InFactory by send
 ## Guideline of this wiki
 
 * I'd like to see the sameple code and quick start -> Quick start
-  * How to send the request to the RESTful server of InFactory -> RESTful API
-  * How to use Java CRUD API with sample code -> CRUD API 
+  * How to send the request to the RESTful server of InFactory -> [RESTful API](https://github.com/STEMLab/InFactory/wiki/RESTful-API)
+  * How to use Java CRUD API with sample code -> [CRUD API](https://github.com/STEMLab/InFactory/wiki/CRUD-API)
 * I'd like to see the detail -> Advanced
-  * the data format that RESTful API accepts -> JSON-formats
-  * the specification of the geometry data -> Geometry2D
+  * the implementation of the feature class of IndoorGML in InFactory -> [Feature Class](https://github.com/STEMLab/InFactory/wiki/Feature-class)
+  * the data format that RESTful API accepts -> [JSON-formats](https://github.com/STEMLab/InFactory/wiki/JSON-format)
+  * the specification of the geometry data -> [Geometry](https://github.com/STEMLab/InFactory/wiki/Geometry)
+
 
 
 ## References
