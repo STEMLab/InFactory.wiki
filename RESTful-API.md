@@ -20,10 +20,10 @@ First of all, user need to implements their own client program which sends HTTP 
 
 #### Terms
    At each terms, there is the link which refers the position of the term in this page.
-* [POST](#POST) : Request to create a new entity including a document and the features in IndoorGML
-* [GET](#GET) :  Retrieve information from InFactory server.
-* [PUT](#PUT) : Request to update the existed entity. InFactory support fully-patched Update.
-* [DELETE](#DELETE) : Request that a resource be removed; however, the resource does not have to be removed immediately.
+* POST : Request to create a new entity including a document and the features in IndoorGML
+* GET :  Retrieve information from InFactory server.
+* PUT : Request to update the existed entity. InFactory support fully-patched Update.
+* DELETE : Request that a resource be removed; however, the resource does not have to be removed immediately.
 
 
 #### 1. How to run InFactory
@@ -33,7 +33,7 @@ $ mvn clean install
 $ mvn jetty:run "-Djetty.port=9797"
 ```
 
-#### 2. POST {#POST}
+#### 2. POST
 
 ##### Notes :
 * The information about a document is needed to be created first.
@@ -213,7 +213,7 @@ $ POST http://localhost:9797/documents/doc1/cellspace/c1
 -	Status : 201 created / 404 NOT FOUND
 -	Content-Type : None
 
-#### 3. GET {#GET}
+#### 3. GET
 
 ###### Example code of Javascript
 
@@ -411,7 +411,7 @@ $ GET http://localhost:9797/documents/doc1/cellspace/c1
 }
 ```
 
-#### 4. PUT {#PUT}
+#### 4. PUT
 
 InFactory changes the contents of the existing features fully when Infactory receives "PUT" request.
 
@@ -484,7 +484,7 @@ $ PUT http://localhost:9797/documents/doc1/cellspace/c1
 -	Status : 201 CREATED / 404 NOT FOUND
 -	Content-Type : None
 
-#### 5. DELETE {#DELETE}
+#### 5. DELET
 
 This request removes CellSpace "c1" at the server.
 

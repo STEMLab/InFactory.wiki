@@ -1,4 +1,7 @@
-InFactory provides the Java library which does CRUD(Create, Read, Update, Delete) on IndoorGML features. In this section the basic rules of using CRUD will be described. More detail on the library such as the name of functions or the specifications of parameters of functions will be explained at  JavaDoc. The meaning of each 'string' type-not real class type of the feature class-parameters of CRUD function is at [Feature Class](https://github.com/STEMLab/InFactory/wiki/Feature-class)
+InFactory provides the Java library which does CRUD(Create, Read, Update, Delete) on IndoorGML features.
+In this section the basic rules of using CRUD will be described.
+More detail on the library such as the name of functions or the specifications of parameters of functions will be explained at  JavaDoc.
+The meaning of each 'string' type-not real class type of the feature class-parameters of CRUD function is at [Feature Class](https://github.com/STEMLab/InFactory/wiki/Feature-class)
 
 #### CREATE
 
@@ -119,7 +122,10 @@ The below code is to create CellSpaceBoundary feature.
 
 ###### Get the xml document
 
-InFactory changes IndoorGMLMap class instances into the xml document. The below function helpes to marshall IndoorGMLMap data to the xml document. The function `marshalDocument`'s first parameter means the path where the XML document will be saved. The second parameter means the IndoorGMLMap instance changed into the XML document. The first parameter is the path where the XML document will be saved. The second parameter is the IndoorGMLMap instance which holds the data of the IndoorGML document.
+InFactory changes IndoorGMLMap class instances into the xml document.
+The below function helpes to marshall IndoorGMLMap data to the xml document.
+* The function `marshalDocument`'s first parameter means the path where the XML document will be saved.
+* The second parameter means the IndoorGMLMap instance which will be changed into the XML document. By `Container.getDocument(String identifierOfDoc)` the documents are read.
 
 ```
 edu.pnu.stem.binder.Mashaller.marshalDocument(null, Container.getDocument("doc1"));
@@ -131,7 +137,8 @@ Full example code is here : [link](https://github.com/STEMLab/InFactory/blob/dev
 
 The feature already created can be updated by the update function.
 The below code is to update the CellSpace feature. This example update new name and description of the feature. The parameters are same with those of the create function.
-  * The update functions in InFactory support fully-patched.
+  * Note :
+	The update functions in InFactory support fully-patched.
 
 ```
 edu.pnu.stem.dao.CellSpaceDAO.updateCellSpace(map, "pf1", "c1", "room1", "bedroom", cg1, null, partialboundedby);
@@ -140,6 +147,7 @@ edu.pnu.stem.dao.CellSpaceDAO.updateCellSpace(map, "pf1", "c1", "room1", "bedroo
 #### READ
 
 The read function returns the feature class instances which are defined in InFactory.
+The detail of the feature classes will be discribed at the JavaDoc of this project.
 
 ```
 edu.pnu.stem.dao.CellSpaceDAO.readCellSpace(map, "c1");
@@ -147,7 +155,10 @@ edu.pnu.stem.dao.CellSpaceDAO.readCellSpace(map, "c1");
 
 #### DELETE
 
-Same as that of the read function.
+It works similar with the read function.
+The IndoorGMLMap instances and the identifier are needed to erase the instance.
+* Note:
+The relationships that this feature has are automatically erased inside of the delete function.
 ```
 edu.pnu.stem.dao.CellSpaceDAO.deleteCellSpace(map,"c1");
 ```
