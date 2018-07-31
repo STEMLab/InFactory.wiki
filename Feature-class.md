@@ -14,7 +14,7 @@ But InFactory accepts the data of the IndoorGML document in any order. This is p
 By those points, unordered creation of the feature becomes possible in InFactory.
 
 
-##### The implementation of the feature class
+### The implementation of the feature class
 
 The complex features of IndoorGML are implemented as the feature classes of 'feature' module in InFactory.
 There are possible examples when creating the features.
