@@ -6,7 +6,7 @@ User can use InFactory regardless of the development environment via RESTful API
 JSON format
 -----------
 
-All IndoorGML complex features can be represented by this JSON format. The details are described at [JSON-format](https://github.com/STEMLab/InFactory/wiki/RESTful-API)
+All IndoorGML complex features can be represented by this JSON format. The details are described at [JSON-format](https://github.com/STEMLab/InFactory/wiki/JSON-format)
 
 How to use
 ----------
