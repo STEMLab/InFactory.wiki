@@ -6,12 +6,12 @@ User can use InFactory regardless of the development environment via RESTful API
 JSON format
 -----------
 
-All IndoorGML complex features can be represented by this JSON format. The details are described at [JSON-format](https://github.com/STEMLab/InFactory/wiki/RESTful-API)
+All IndoorGML complex features can be represented by this JSON format. The details are described at [JSON-format](https://github.com/STEMLab/InFactory/wiki/JSON-format)
 
 How to use
 ----------
 
-First of all, user need to implements their own client program which sends HTTP requests to the server. If there is no client program, it is recommended to use [InSomnia](https://insomnia.rest/), which is a debugging tool for RESTful API by by communicating HTTP request to the server program.
+First of all, the users need to implement their own client program which sends HTTP requests to the server. If there is no client program, it is recommended to use [InSomnia](https://insomnia.rest/), which is a debugging tool for RESTful API by by communicating HTTP request to the server program.
 
 
 ![Insomnia](./insomnia.PNG "Insomnia")
@@ -19,28 +19,30 @@ First of all, user need to implements their own client program which sends HTTP 
 ### Quick Start
 
 #### Terms
-   At each terms, there is the link which refers the position of the term in this page.
-* POST : Request to create a new entity including a document and the features in IndoorGML
-* GET :  Retrieve information from InFactory server.
-* PUT : Request to update the existed entity. InFactory support fully-patched Update.
-* DELETE : Request that a resource be removed; however, the resource does not have to be removed immediately.
+* POST: Request to create a new entity including a document and the features in IndoorGML
+* GET:  Retrieve information from InFactory server.
+* PUT: Request to update the existing entity. InFactory supports fully-patched Update.
+* DELETE: Request to remove a resource; however, the resource does not have to be removed immediately.
 
 
-#### 1. How to run InFactory
+#### 1. How to run InFactory server
+After installing Infactory as explained in [Readme](https://github.com/STEMLab/InFactory/blob/master/README.md), 
+you have to make InFactory server ready to receive the HTTP requests from your client.
 
 ```
 $ mvn clean install
 $ mvn jetty:run "-Djetty.port=9797"
 ```
 
-#### 2. POST
+#### 2. Creating an IndoorGML Document
+You can create an IndoorGML document by sending a set of HTTP requests to the InFactory server. The creation procedure is in general composed of the following steps;
+* Step 1: Creating IndoorGML document (POST request)
+* Step 2: Creating IndoorGML Features (POST request)
+* Step 3: Downloading IndoorGML document (GET request)
+Each step of the procedure is explained below.
 
-##### Notes :
-* The information about a document is needed to be created first.
-* Every request url contains the identifier of the document.
-    * example : `http://localhost:9797/documents/doc1`
-* InFactory accepts the http request **regardless of the tree structure of IndoorGML** for convenience. But just for easy memorization of what is created or not, here are some examples of some data flows that can be refered.
-  * example : If a State feature is created first, then all the other features such as SpaceLayers, SpaceLayer, Nodes can be created later than the State, but until right before sending the GET request of the document, those features are needed to be created.
+#### 3. POST
+First of all, you have to give the name of IndoorGML document as a URL, for example, `http://localhost:9797/documents/doc1`. Although the users of InFactory do not need to care the sequence of feature creations and the IndoorGML class hierarchy, the key features shown in figure 1 should not be missing anyway. 
 ```
 IndoorFeatures
               |-> PrimalSpaceFeatures
@@ -50,7 +52,9 @@ IndoorFeatures
                                                                 |-> Nodes -> State
                                                                 |-> Edges -> Transition
 ```
+Figure 1. Basic IndoorGML Hierarchical Structure
 
+When the user sends GET request to the InFactory server, it generates the IndoorGML document by arranging the hierarchical structure of the document. 
 
 ###### Example code with Javascript
 

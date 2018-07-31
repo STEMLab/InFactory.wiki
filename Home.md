@@ -10,21 +10,22 @@ InFactory is a RESTful API server that constructs [IndoorGML](http://www.opengeo
 IndoorGML is a standard of Open Geospatial Consortium for expressing indoor space data in XML document. Before implementation of InFactory, IndoorGML document is hard to create because of the encoding of XML and understanding the schema of IndoorGML. InFactory solves those problem to support user to create IndoorGML easily.  
 
 
-## Usage of InFactory
+## Use Case of InFactory
 
-* Local RESTful-server
-
-InFactory can be used as a stand-alone server in local. Any client program which can send the HTTP requests methods to a server can use InFactory server to create a IndoorGML document.
 * [InEditor](https://github.com/STEMLab/InEditor)
 
 This is a Web-based IndoorGML 2D graphic editor. InEditor uses InFactory by sending the requests which holds the editing results of IndoorGML elements to the server and get the result as a IndoorGML document. You can check how to use InEditor with InFactory by the [Demo](https://www.youtube.com/watch?v=eW2Tpq2Yk_c&feature=youtu.be).
 
+* Any application for building IndoorGML data
+
+InFactory can be used as a stand-alone server. Any client application which sends HTTP requests to a server can use InFactory server to create a IndoorGML document.
+
 ## Guideline of this wiki
 
-* I'd like to see the sameple code and quick start -> Quick start
+* For the sample code and quick start -> Quick start
   * How to send the request to the RESTful server of InFactory -> [RESTful API](https://github.com/STEMLab/InFactory/wiki/RESTful-API)
   * How to use Java CRUD API with sample code -> [CRUD API](https://github.com/STEMLab/InFactory/wiki/CRUD-API)
-* I'd like to see the detail -> Advanced
+* For the detail instruction -> Advanced
   * the implementation of the feature class of IndoorGML in InFactory -> [Feature Class](https://github.com/STEMLab/InFactory/wiki/Feature-class)
   * the data format that RESTful API accepts -> [JSON-formats](https://github.com/STEMLab/InFactory/wiki/JSON-format)
   * the specification of the geometry data -> [Geometry](https://github.com/STEMLab/InFactory/wiki/Geometry)

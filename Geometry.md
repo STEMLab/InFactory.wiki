@@ -1,11 +1,11 @@
 Simple Feature Model
 --------------------
 
-IndoorGML follows the model of ISO19107. But for easy development, InFactory uses Simple Feature Model(SFM)(http://www.opengeospatial.org/standards/sfa) for representing the geometry of CellSpace, CellSpaceBoundary, State, and Transition.
+IndoorGML follows the model of ISO19107. But for easy development, InFactory uses [Simple Feature Model(SFM)](http://www.opengeospatial.org/standards/sfa) for representing the geometry of CellSpace, CellSpaceBoundary, State, and Transition.
 
 But SFM doesn't support three dimensional geometry such as Solid. SFM is extended to support this kinds of geometry using the multipolygon of SFM. Refer the below picture.
 
-![the Simple Feature Model](./sfg_edit.PNG)
+![the Simple Feature Model](./sfg_edit.png)
 
 Well-Known Text
 ---------------
