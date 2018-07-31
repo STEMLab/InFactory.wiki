@@ -34,16 +34,15 @@ $ mvn clean install
 $ mvn jetty:run "-Djetty.port=9797"
 ```
 
-#### 2. POST
-You can create an IndoorGML document by sending a set of POST requests to the InFactory server. The creation process is in general composed of the following steps;
-* Step 1: Creation of IndoorGML document
-* Step 2: Creation of IndoorGML Features
-* Step 3: 
-* The information about a document is needed to be created first.
-* Every request url contains the identifier of the document.
-    * example : `http://localhost:9797/documents/doc1`
-* InFactory accepts the http request **regardless of the tree structure of IndoorGML** for convenience. But just for easy memorization of what is created or not, here are some examples of some data flows that can be refered.
-  * example : If a State feature is created first, then all the other features such as SpaceLayers, SpaceLayer, Nodes can be created later than the State, but until right before sending the GET request of the document, those features are needed to be created.
+#### 2. Creating an IndoorGML Document
+You can create an IndoorGML document by sending a set of HTTP requests to the InFactory server. The creation procedure is in general composed of the following steps;
+* Step 1: Creating IndoorGML document (POST request)
+* Step 2: Creating IndoorGML Features (POST request)
+* Step 3: Downloading IndoorGML document (GET request)
+Each step of the procedure is explained below.
+
+#### 3. POST
+First of all, you have to give the name of IndoorGML document as a URL, for example, `http://localhost:9797/documents/doc1`. Although the users of InFactory do not need to care the sequence of feature creations and the IndoorGML class hierarchy, the key features shown in figure 1 should not be missing anyway. 
 ```
 IndoorFeatures
               |-> PrimalSpaceFeatures
@@ -53,7 +52,9 @@ IndoorFeatures
                                                                 |-> Nodes -> State
                                                                 |-> Edges -> Transition
 ```
+Figure 1. Basic IndoorGML Hierarchical Structure
 
+When the user sends GET request to the InFactory server, it generates the IndoorGML document by arranging the hierarchical structure of the document. 
 
 ###### Example code with Javascript
 
