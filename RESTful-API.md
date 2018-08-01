@@ -23,7 +23,17 @@ First of all, the users need to implement their own client program which sends H
 * GET:  Retrieve information from InFactory server.
 * PUT: Request to update the existing entity. InFactory supports fully-patched Update.
 * DELETE: Request to remove a resource; however, the resource does not have to be removed immediately.
+* {base_url} :
 
+#### Coverage of this wiki
+
+* Quick start for POST, GET, PUT, DELETE
+* The form of the HTTP request including the form of url, body, and the response code.
+* The sample code based on Node.js
+  1) Make Javascript file at your local.
+  2) Copy and paste the sample code on the file.
+  3) Turn on the terminal and execute `npm install xmlhttprequest`
+  4) Execute the Javascript code with the command `node (the_name_of_your_file.js)`
 
 #### 1. How to run InFactory server
 After installing Infactory as explained in [Readme](https://github.com/STEMLab/InFactory/blob/master/README.md),
@@ -57,27 +67,6 @@ Figure 1. Basic IndoorGML Hierarchical Structure
 
 When the users send GET request to the InFactory server, the server generates the IndoorGML document by arranging the hierarchical structure of the document.
 
-###### Example code with Javascript
-
-```
-var req = new XMLHttpRequest();
-req.open('POST', 'http://localhost:9797/documents/:id');
-req.setRequestHeader('Content-type', 'application/json');
-req.send(JSON.stringify({
-  docId: "doc1"
-}));
-
-req.onreadystatechange = function (e) {
-  if (req.readyState === XMLHttpRequest.DONE) {
-    if(req.status === 201) {
-      console.log(req.responseText);
-    } else {
-      console.log("Error!");
-    }
-  }
-};
-```
-
 ##### 3.1.  Create Document
 
 Before creating the features of IndoorGML, the users need to create the instance of IndoorGML document at the server of InFactory first.
@@ -85,32 +74,45 @@ When the server of InFactory creats the IndoorGML document, the identifier of th
 
 ###### URL
 
-`/documents/:id`
+`http://{hostname}/documents/{id}`
 
--	parameter : `id=[alphanumeric id which starts as a alphabet]`
-
-###### Example of the url
-
-```
-$ POST http://localhost:9797/documents/doc1
-```
-
-###### Body
-
--	Content-Type : "application/json"
--	Accept : "application/json"
-- The content of the body
-
-```
-{
-    "id":"doc1"
-}
-```
+-	 `{id}` : alphanumeric id which starts as a alphabet
 
 ###### Response
 
--	Status : 201 created / 404 NOT FOUND
+-	Status : 201 CREATED / 404 NOT FOUND
 -	Content-Type : None
+
+###### Sample Code for Javascript
+
+```
+//Require 'xmlhttprequest' first. This is needed when you make a request at node.js client.
+var XMLHttpRequest = require("xmlhttprequest").XMLHttpRequest;
+
+//Declare the variable typed XMLHttpRequest which sends the request to the server of InFactory
+var req = new XMLHttpRequest();
+
+//Open the POST request
+req.open('POST', 'http://localhost:9797/documents/doc1');
+
+//Set the header of the request
+req.setRequestHeader('Content-type', 'application/json');
+var data = {
+  docId : "doc1"
+}
+req.send(JSON.stringify(data));
+
+// If the request is received and accepted successfully, print message.
+req.onreadystatechange = function (e) {
+  if (req.readyState === XMLHttpRequest.DONE) {
+    if(req.status === 200) {
+      console.log(req.responseText);
+    } else {
+      console.log("Error!");
+    }
+  }
+};
+```
 
 ##### 3.2. Create Indoorfeatures
 
@@ -120,9 +122,11 @@ The other features such as PrimalSpaceFeatures and CellSpace can be created simi
 
 ###### URL
 
-`/documents/:docId/indoorfeatures/:id`
+`https://{baseurl}/documents/{docId}/indoorfeatures/{id}`
 
--	parameter : `docId | id =[alphanumeric id which starts as a alphabet]`
+-	`{docId}` : alphanumeric id which starts as a alphabet
+-	`{id}` : alphanumeric id which starts as a alphabet
+
 
 ###### Example of the url
 
@@ -151,9 +155,10 @@ $ POST http://localhost:9797/documents/doc1/indoorfeatures/if1
 
 ###### URL
 
-`/documents/:docId/primalspacefeatures/:id`
+`https://{baseurl}/documents/{docId}/primalspacefeatures/{id}`
 
--	parameter : `docId | id =[alphanumeric id which starts as a alphabet]`
+-	`{docId}` : alphanumeric id which starts as a alphabet
+-	`{id}` : alphanumeric id which starts as a alphabet
 
 ###### Example of the url
 
@@ -183,9 +188,10 @@ $ POST http://localhost:9797/documents/doc1primalspacefeatures/pf1
 
 ###### URL
 
-`/documents/:docId/cellspace/:id`
+`https://{baseurl}/documents/{docId}/cellspace/{id}`
 
--	parameter : `docId | id =[alphanumeric id which starts as a alphabet]`
+-	`{docId}` : alphanumeric id which starts as a alphabet
+-	`{id}` : alphanumeric id which starts as a alphabet
 
 ###### Example of the URL
 
@@ -219,6 +225,48 @@ $ POST http://localhost:9797/documents/doc1/cellspace/c1
 -	Status : 201 created / 404 NOT FOUND
 -	Content-Type : None
 
+###### Sample code for Javascript
+
+```
+//Require 'xmlhttprequest' first. This is needed when you make a request at node.js client.
+var XMLHttpRequest = require("xmlhttprequest").XMLHttpRequest;
+
+//Declare the variable typed XMLHttpRequest which sends the request to the server of InFactory
+var req = new XMLHttpRequest();
+
+//Open the POST request
+req.open('POST', 'http://localhost:9797/documents/doc1/cellspace/c1');
+
+//Set the header of the request
+req.setRequestHeader('Content-type', 'application/json');
+var data = {
+    "docId":"doc1",
+    "parentId":"psf1",
+    "id":"c1",
+    "geometry": {
+        "type" : "Solid",
+        "coordinates" : "SOLID (( ((0 0 0, 0 1 0, 1 1 0, 1 0 0, 0 0 0)), ((0 0 0, 0 1 0, 0 1 1, 0 0 1, 0 0 0)), ((0 0 0, 1 0 0, 1 0 1, 0 0 1, 0 0 0)), ((1 1 1, 1 0 1, 0 0 1, 0 1 1, 1 1 1)), ((1 1 1, 1 0 1, 1 0 0, 1 1 0, 1 1 1)), ((1 1 1, 1 1 0, 0 1 0, 0 1 1, 1 1 1)) ))",
+        "properties" : {
+            "id" : "c1g",
+            "type" : "wkt"
+        }
+    }
+}
+
+req.send(JSON.stringify(data));
+
+// If the request is received and accepted successfully, print message.
+req.onreadystatechange = function (e) {
+  if (req.readyState === XMLHttpRequest.DONE) {
+    if(req.status === 200) {
+      console.log(req.responseText);
+    } else {
+      console.log("Error!");
+    }
+  }
+};
+```
+
 #### 4. GET
 
 After creating the IndoorGML document, the users can download the document by the InFactory server.
@@ -251,9 +299,10 @@ When the users send this request to the InFactory server then the server return 
 
 ###### URL
 
-`/documents/:docId`
+`https://{baseurl}/documents/{docId}`
 
--	parameter : `docId =[alphanumeric id which starts as a alphabet]`
+-	`{docId}` : alphanumeric id which starts as a alphabet
+-	`{id}` : alphanumeric id which starts as a alphabet
 
 ###### Example of the url
 
@@ -389,9 +438,10 @@ When the server of InFactory receives the request which asks the server to retur
 
 ###### URL
 
-`/documents/:docId/cellspace/:id`
+`https://{baseurl}/documents/{docId}/cellspace/{id}`
 
--	parameter : `docId | id =[alphanumeric id which starts as a alphabet]`
+-	`{docId}` : alphanumeric id which starts as a alphabet
+-	`{id}` : alphanumeric id which starts as a alphabet
 
 ###### Example of the url
 
@@ -464,9 +514,10 @@ req.onreadystatechange = function (e) {
 ```
 ###### URL
 
-`/documents/:docId/cellspace/:id`
+`https://{baseurl}/documents/{docId}/cellspace/{id}`
 
--	parameter : `docId | id =[alphanumeric id which starts as a alphabet]`
+-	`{docId}` : alphanumeric id which starts as a alphabet
+-	`{id}` : alphanumeric id which starts as a alphabet
 
 ###### Example of the url
 
@@ -526,9 +577,10 @@ req.onreadystatechange = function (e) {
 
 ###### URL
 
-`/documents/:docId/cellspace/:id`
+`https://{baseurl}/documents/{docId}/cellspace/{id}`
 
--	parameter : `docId | id =[alphanumeric id which starts as a alphabet]`
+-	`{docId}` : alphanumeric id which starts as a alphabet
+-	`{id}` : alphanumeric id which starts as a alphabet
 
 ###### Example of the url
 
