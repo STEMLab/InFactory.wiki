@@ -14,8 +14,10 @@ IndoorGML is a standard of Open Geospatial Consortium for expressing indoor spac
 
 There are two ways to use InFactory;
 
-* RESTFul CRUD API
-* Java API
+* [RESTFul CRUD API](https://github.com/STEMLab/InFactory/wiki/RESTful-API)
+* [Java API](https://github.com/STEMLab/InFactory/wiki/CRUD-API)
+
+## InFactory Use-Cases
 
 * [InEditor](https://github.com/STEMLab/InEditor)
 
@@ -29,7 +31,7 @@ InFactory can be used as a stand-alone server. Any client application which send
 
 * For the sample code and quick start -> Quick start
   * How to send the request to the RESTful server of InFactory -> [RESTful API](https://github.com/STEMLab/InFactory/wiki/RESTful-API)
-  * How to use Java CRUD API with sample code -> [CRUD API](https://github.com/STEMLab/InFactory/wiki/CRUD-API)
+  * How to use Java API with sample code -> [Java API](https://github.com/STEMLab/InFactory/wiki/CRUD-API)
 * For the detail instruction -> Advanced
   * the implementation of the feature class of IndoorGML in InFactory -> [Feature Class](https://github.com/STEMLab/InFactory/wiki/Feature-class)
   * the data format that RESTful API accepts -> [JSON-formats](https://github.com/STEMLab/InFactory/wiki/JSON-format)
