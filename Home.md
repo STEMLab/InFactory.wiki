@@ -10,7 +10,12 @@ InFactory is a RESTful API server that constructs [IndoorGML](http://www.opengeo
 IndoorGML is a standard of Open Geospatial Consortium for expressing indoor space data in XML document. Before implementation of InFactory, IndoorGML document is hard to create because of the encoding of XML and understanding the schema of IndoorGML. InFactory solves those problem to support user to create IndoorGML easily.  
 
 
-## Use Case of InFactory
+## How to use InFactory
+
+There are two ways to use InFactory;
+
+* RESTFul CRUD API
+* Java API
 
 * [InEditor](https://github.com/STEMLab/InEditor)
 
