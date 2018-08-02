@@ -86,32 +86,38 @@ When the server of InFactory creats the IndoorGML document, the identifier of th
 ###### Sample Code for Javascript
 
 ```
-//Require 'xmlhttprequest' first. This is needed when you make a request at node.js client.
-var XMLHttpRequest = require("xmlhttprequest").XMLHttpRequest;
+<!DOCTYPE html>
+<html>
+<body>
 
-//Declare the variable typed XMLHttpRequest which sends the request to the server of InFactory
-var req = new XMLHttpRequest();
+<h2>The XMLHttpRequest Object</h2>
 
-//Open the POST request
-req.open('POST', 'http://localhost:9797/documents/doc1');
+<button type="button" onclick="loadDoc()">Request data</button>
 
-//Set the header of the request
-req.setRequestHeader('Content-type', 'application/json');
-var data = {
-  docId : "doc1"
-}
-req.send(JSON.stringify(data));
+<p id="demo"></p>
 
-// If the request is received and accepted successfully, print message.
-req.onreadystatechange = function (e) {
-  if (req.readyState === XMLHttpRequest.DONE) {
-    if(req.status === 200) {
-      console.log(req.responseText);
-    } else {
-      console.log("Error!");
+<script>
+function loadDoc() {
+  var xhttp = new XMLHttpRequest();
+  xhttp.onreadystatechange = function() {
+    if (this.readyState == 4 && this.status == 201) {
+      document.getElementById("demo").innerHTML = this.responseText;
     }
-  }
-};
+  };
+  var url = 'http://localhost:9797/documents/doc1';
+  var contentType = 'application/json';
+ var data = {
+    "docId":"doc1"
+}
+  xhttp.open("POST", url, true);
+  xhttp.setRequestHeader("Content-type", contentType);
+  xhttp.send(JSON.stringify(data));
+}
+</script>
+
+</body>
+</html>
+
 ```
 
 ##### 3.2. Create Indoorfeatures
@@ -228,18 +234,27 @@ $ POST http://localhost:9797/documents/doc1/cellspace/c1
 ###### Sample code for Javascript
 
 ```
-//Require 'xmlhttprequest' first. This is needed when you make a request at node.js client.
-var XMLHttpRequest = require("xmlhttprequest").XMLHttpRequest;
+<!DOCTYPE html>
+<html>
+<body>
 
-//Declare the variable typed XMLHttpRequest which sends the request to the server of InFactory
-var req = new XMLHttpRequest();
+<h2>The XMLHttpRequest Object</h2>
 
-//Open the POST request
-req.open('POST', 'http://localhost:9797/documents/doc1/cellspace/c1');
+<button type="button" onclick="loadDoc()">Request data</button>
 
-//Set the header of the request
-req.setRequestHeader('Content-type', 'application/json');
-var data = {
+<p id="demo"></p>
+
+<script>
+function loadDoc() {
+  var xhttp = new XMLHttpRequest();
+  xhttp.onreadystatechange = function() {
+    if (this.readyState == 4 && this.status == 201) {
+      document.getElementById("demo").innerHTML = this.responseText;
+    }
+  };
+  var url = 'http://localhost:9797/documents/doc1/cellspace/c1';
+  var contentType = 'application/json';
+ var data = {
     "docId":"doc1",
     "parentId":"psf1",
     "id":"c1",
@@ -252,19 +267,15 @@ var data = {
         }
     }
 }
+  xhttp.open("POST", url, true);
+  xhttp.setRequestHeader("Content-type", contentType);
+  xhttp.send(JSON.stringify(data));
+}
+</script>
 
-req.send(JSON.stringify(data));
+</body>
+</html>
 
-// If the request is received and accepted successfully, print message.
-req.onreadystatechange = function (e) {
-  if (req.readyState === XMLHttpRequest.DONE) {
-    if(req.status === 200) {
-      console.log(req.responseText);
-    } else {
-      console.log("Error!");
-    }
-  }
-};
 ```
 
 #### 4. GET
@@ -276,20 +287,35 @@ In this section, how to get the IndoorGML document and the single CellSpace feat
 ###### Example code of Javascript
 
 ```
-var req = new XMLHttpRequest();
-req.open('GET', 'http://localhost:9797/documents/doc1/cellspace/c1');
-req.send();
+<!DOCTYPE html>
+<html>
+<body>
 
-req.onreadystatechange = function (e) {
-  if (req.readyState === XMLHttpRequest.DONE) {
-    if(req.status === 302) {
-      console.log(req.responseText);
-    } else {
-      console.log("Error!");
+<h2>The XMLHttpRequest Object</h2>
+
+<button type="button" onclick="loadDoc()">Request data</button>
+
+<p id="demo"></p>
+
+<script>
+function loadDoc() {
+  var xhttp = new XMLHttpRequest();
+  xhttp.onreadystatechange = function() {
+    if (this.readyState == 4 && this.status == 302) {
+      console.log(this.responseText);
     }
-  }
-};
+  };
+  var url = 'http://localhost:9797/documents/doc1/';
+  var contentType = 'application/json';
 
+  xhttp.open("GET", url, true);
+  xhttp.setRequestHeader("Content-type", contentType);
+  xhttp.send(0);
+}
+</script>
+
+</body>
+</html>
 ```
 
 
