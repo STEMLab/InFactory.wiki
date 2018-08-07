@@ -29,11 +29,7 @@ First of all, the users need to implement their own client program which sends H
 
 * Quick start for POST, GET, PUT, DELETE
 * The form of the HTTP request including the form of url, body, and the response code.
-* The sample code based on Node.js
-  1) Make Javascript file at your local.
-  2) Copy and paste the sample code on the file.
-  3) Turn on the terminal and execute `npm install xmlhttprequest`
-  4) Execute the Javascript code with the command `node (the_name_of_your_file.js)`
+* The sample code based on HTML and Javascript. Copy and paste it at a blank file, save it, and open it.
 
 #### 1. How to run InFactory server
 After installing Infactory as explained in [Readme](https://github.com/STEMLab/InFactory/blob/master/README.md),
@@ -133,13 +129,6 @@ The other features such as PrimalSpaceFeatures and CellSpace can be created simi
 -	`{docId}` : alphanumeric id which starts as a alphabet
 -	`{id}` : alphanumeric id which starts as a alphabet
 
-
-###### Example of the url
-
-```
-$ POST http://localhost:9797/documents/doc1/indoorfeatures/if1
-```
-
 ###### Body
 
 -	Content-Type : "application/json"
@@ -198,12 +187,6 @@ $ POST http://localhost:9797/documents/doc1primalspacefeatures/pf1
 
 -	`{docId}` : alphanumeric id which starts as a alphabet
 -	`{id}` : alphanumeric id which starts as a alphabet
-
-###### Example of the URL
-
-```
-$ POST http://localhost:9797/documents/doc1/cellspace/c1
-```
 
 ###### Body
 
@@ -329,12 +312,6 @@ When the users send this request to the InFactory server then the server return 
 
 -	`{docId}` : alphanumeric id which starts as a alphabet
 -	`{id}` : alphanumeric id which starts as a alphabet
-
-###### Example of the url
-
-```
-$ GET http://localhost:9797/documents/doc1/
-```
 
 ###### Body
 
@@ -469,12 +446,6 @@ When the server of InFactory receives the request which asks the server to retur
 -	`{docId}` : alphanumeric id which starts as a alphabet
 -	`{id}` : alphanumeric id which starts as a alphabet
 
-###### Example of the url
-
-```
-$ GET http://localhost:9797/documents/doc1/cellspace/c1
-```
-
 ###### Body
 
 -	Content-Type : None
@@ -510,33 +481,38 @@ The users need to write full content of the feature when the users send PUT requ
 ###### Example code of Javascript
 
 ```
-var req = new XMLHttpRequest();
-req.open('PUT', 'http://localhost:9797/documents/doc1/cellspace/c1');
-req.setRequestHeader('Content-type', 'application/json');
-req.send(JSON.stringify({
-  type : "CellSpace",
-  docId : "doc1" ,
-  parentId : "psf1",
-  id : "c1",
-  geometry : {
-    "type" : "Solid",
-       coordinates : "SOLID (( ((0 0 0, 0 1 0, 1 1 0, 1 0 0, 0 0 0)), ((0 0 0, 0 1 0, 0 1 1, 0 0 1, 0 0 0)), ((0 0 0, 1 0 0, 1 0 1, 0 0 1, 0 0 0)), ((1 1 1, 1 0 1, 0 0 1, 0 1 1, 1 1 1)), ((1 1 1, 1 0 1, 1 0 0, 1 1 0, 1 1 1)), ((1 1 1, 1 1 0, 0 1 0, 0 1 1, 1 1 1)) ))",
-       properties : {
-           id : "c1g",
-           type : "wkt"
-  }
+<!DOCTYPE html>
+<html>
+<body>
 
-}));
+<h2>The XMLHttpRequest Object</h2>
 
-req.onreadystatechange = function (e) {
-  if (req.readyState === XMLHttpRequest.DONE) {
-    if(req.status === 200) {
-      console.log(req.responseText);
-    } else {
-      console.log("Error!");
+<button type="button" onclick="loadDoc()">Request data</button>
+
+<p id="demo"></p>
+
+<script>
+function loadDoc() {
+  var xhttp = new XMLHttpRequest();
+  xhttp.onreadystatechange = function() {
+    if (this.readyState == 4 && this.status == 201) {
+      document.getElementById("demo").innerHTML = this.responseText;
     }
-  }
-};
+  };
+  var url = 'http://localhost:9797/documents/doc1';
+  var contentType = 'application/json';
+ var data = {
+    "docId":"doc1"
+}
+  xhttp.open("PUT", url, true);
+  xhttp.setRequestHeader("Content-type", contentType);
+  xhttp.send(JSON.stringify(data));
+}
+</script>
+
+</body>
+</html>
+
 ```
 ###### URL
 
@@ -544,12 +520,6 @@ req.onreadystatechange = function (e) {
 
 -	`{docId}` : alphanumeric id which starts as a alphabet
 -	`{id}` : alphanumeric id which starts as a alphabet
-
-###### Example of the url
-
-```
-$ PUT http://localhost:9797/documents/doc1/cellspace/c1
-```
 
 ###### Body
 
@@ -586,19 +556,35 @@ This example removes CellSpace "c1" at the server.
 
 ###### Example code with Javascript
 ```
-var req = new XMLHttpRequest();
-req.open('DELETE', 'http://localhost:9797/documents/doc1/cellspace/c1');
-req.send();
+<!DOCTYPE html>
+<html>
+<body>
 
-req.onreadystatechange = function (e) {
-  if (req.readyState === XMLHttpRequest.DONE) {
-    if(req.status === 204) {
-      console.log(req.responseText);
-    } else {
-      console.log("Error!");
+<h2>The XMLHttpRequest Object</h2>
+
+<button type="button" onclick="loadDoc()">Request data</button>
+
+<p id="demo"></p>
+
+<script>
+function loadDoc() {
+  var xhttp = new XMLHttpRequest();
+  xhttp.onreadystatechange = function() {
+    if (this.readyState == 4 && this.status == 201) {
+      document.getElementById("demo").innerHTML = this.responseText;
     }
-  }
-};
+  };
+  var url = 'http://localhost:9797/documents/doc1';
+  var contentType = 'application/json';
+
+  xhttp.open("DELETE", url, true);
+  xhttp.setRequestHeader("Content-type", contentType);
+  xhttp.send(0);
+}
+</script>
+
+</body>
+</html>
 ```
 
 ###### URL
@@ -607,12 +593,6 @@ req.onreadystatechange = function (e) {
 
 -	`{docId}` : alphanumeric id which starts as a alphabet
 -	`{id}` : alphanumeric id which starts as a alphabet
-
-###### Example of the url
-
-```
-$ DELETE http://localhost:9797/documents/doc1/cellspace/c1
-```
 
 ###### Body
 
