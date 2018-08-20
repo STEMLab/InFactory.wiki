@@ -18,6 +18,9 @@ By those points, unordered creation of the feature becomes possible in InFactory
 
 The complex features of IndoorGML are implemented as the feature classes of 'feature' module in InFactory.
 There are possible examples when creating the features.
+
+***More detail will be described at JavaDoc of this project***
+
 * A CellSpace feature can be created without a State feature which has duality relationship with this feature.  
 * A CellSpace feature can reach to the PrimalSpaceFeatures by `parentId`.
 * A CellSpace feature can have a list of CellSpaceBoundary features which are not created yet by `List<String>partialboundedBy` which holds the list of the CellSpaceBoundary features.
