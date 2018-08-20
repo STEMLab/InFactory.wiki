@@ -23,7 +23,6 @@ First of all, the users need to implement their own client program which sends H
 * GET:  Retrieve information from InFactory server.
 * PUT: Request to update the existing entity. InFactory supports fully-patched Update.
 * DELETE: Request to remove a resource; however, the resource does not have to be removed immediately.
-* {base_url} :
 
 #### Coverage of this wiki
 
@@ -70,7 +69,7 @@ When the server of InFactory creats the IndoorGML document, the identifier of th
 
 ###### URL
 
-`http://{hostname}/documents/{id}`
+`http://{baseurl}/documents/{id}`
 
 -	 `{id}` : alphanumeric id which starts as a alphabet
 
