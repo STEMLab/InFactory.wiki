@@ -80,7 +80,7 @@ When the server of InFactory creats the IndoorGML document, the identifier of th
 
 ###### Sample Code for Javascript
 
-```
+```html
 <!DOCTYPE html>
 <html>
 <body>
@@ -133,7 +133,7 @@ The other features such as PrimalSpaceFeatures and CellSpace can be created simi
 -	Content-Type : "application/json"
 -	Accept : "application/json"
 - The content of the body
-```
+```json5
 {
     "docId":"doc1", //the id of the document which this elements are contained.
     "id":"lf1" //the id of the feature.
@@ -165,7 +165,7 @@ $ POST http://localhost:9797/documents/doc1primalspacefeatures/pf1
 -	Content-Type : "application/json"
 -	Accept : "application/json"
 - The content of the body
-```
+```json5
 {
     "docId":"doc1",
     "parentId":"lf1",
@@ -192,7 +192,7 @@ $ POST http://localhost:9797/documents/doc1primalspacefeatures/pf1
 -	Content-Type : "application/json"
 -	Accept : "application/json"
 - The content of the body
-```
+```json5
 {
     "docId":"doc1",
     "parentId":"psf1",
@@ -215,7 +215,7 @@ $ POST http://localhost:9797/documents/doc1primalspacefeatures/pf1
 
 ###### Sample code for Javascript
 
-```
+```html
 <!DOCTYPE html>
 <html>
 <body>
@@ -268,7 +268,7 @@ In this section, how to get the IndoorGML document and the single CellSpace feat
 
 ###### Example code of Javascript
 
-```
+```html
 <!DOCTYPE html>
 <html>
 <body>
@@ -322,7 +322,7 @@ When the users send this request to the InFactory server then the server return 
 -	Status : 302 FOUND / 404 NOT FOUND
 -	Content-Type : "application/xml"
 
-```
+```xml
 <IndoorFeatures
     xmlns:gml="http://www.opengis.net/gml/3.2"
     xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -455,7 +455,7 @@ When the server of InFactory receives the request which asks the server to retur
 -	Status : 302 FOUND / 404 NOT FOUND
 -	Content-Type : "application/json"
 
-```
+```json5
 {
     "docId":"doc1",
     "parentId":"psf1",
@@ -479,7 +479,7 @@ The users need to write full content of the feature when the users send PUT requ
 
 ###### Example code of Javascript
 
-```
+```html
 <!DOCTYPE html>
 <html>
 <body>
@@ -526,7 +526,7 @@ function loadDoc() {
 -	Accept : "application/json"
 - The content of the body
 
-```
+```json5
 {
     "docId":"doc1",
     "parentId":"psf1",
@@ -554,7 +554,7 @@ If the server receives this request for deleting the feature in IndoorGML, then 
 This example removes CellSpace "c1" at the server.
 
 ###### Example code with Javascript
-```
+```html
 <!DOCTYPE html>
 <html>
 <body>
