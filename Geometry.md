@@ -82,7 +82,7 @@ CellSpace has three dimensional or two dimensional geometry optionally.
 
 #### geometry3D
 
-```
+```json5
 {
 	"docId":"doc1",
 	"parentId":"psf1",
@@ -104,7 +104,7 @@ CellSpace has three dimensional or two dimensional geometry optionally.
 
 #### geometry2D
 
-```
+```json5
 {
 	"docId": "doc1",
 	"id": "c3",
@@ -128,7 +128,7 @@ CellSpaceBoundary has three dimensional or two dimensional geometry optionally.
 
 #### geometry3D
 
-```
+```json5
 {
 	"id": "B1",
 	"parentId": "psf1",
@@ -147,7 +147,7 @@ CellSpaceBoundary has three dimensional or two dimensional geometry optionally.
 
 #### geometry2D
 
-```
+```json5
 {
 	"id": "B2",
 	"parentId": "psf1",
@@ -168,7 +168,7 @@ CellSpaceBoundary has three dimensional or two dimensional geometry optionally.
 
 State uses Point geometry regardless of the dimension.
 
-```
+```json5
 {
 	"docId":"doc1",
 	"parentId":"ns1",
@@ -190,7 +190,7 @@ State uses Point geometry regardless of the dimension.
 
 Transition uses LineString geometry regardless of the dimension.
 
-```
+```json5
 {
 	"docId":"doc1",
 	"parentId":"es1",
