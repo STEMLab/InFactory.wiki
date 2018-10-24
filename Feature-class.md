@@ -30,7 +30,7 @@ InFactory only checkes whether the identifiers which the associations hold reall
 
 ###### The example code of the Java class
 The below code is the part of CellSpace feature class in InFactory. All the attributes related with the associations saves the identifier.
-```
+```java
 public class CellSpace{
 
   String id; // the identifier of this feature
@@ -70,7 +70,7 @@ partialboundedBy|array of string|the list of id of CellSpaceBoundary Type which 
 
 This is the example code of creating a CellSpace feature. This code is also described at [CRUD-API](https://github.com/STEMLab/InFactory/wiki/CRUD-API). The association such as partialBoundedBy is refered as a array of String. Although `duality`is null at the below code, but that can be refered as the identifier of the State feature.  
 
-```
+```java
 /*
 edu.pnu.stem.dao.CellSpaceDAO.createCellSpace(IndoorGMLMap map, String parentId, String id, String name, String description, Geometry geom, String duality, List<String>partialBoundedBy)
 */
