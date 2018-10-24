@@ -11,7 +11,7 @@ InFactory saves the IndoorGML documents in the data structure called "Container"
 
 This example code is at ``` edu.pnu.stem.api.testForCRUD.java. ```
 
-```
+```java
 package edu.pnu.stem;
 
 import java.util.ArrayList;
@@ -49,7 +49,7 @@ Follow the tutorial with copying the rest under the try statement.
 
 ###### Create the complex features
 
-```
+```java
     /*
     Create IndoorFeatures instance
     */
@@ -79,7 +79,7 @@ The geometry data can be created into two ways :
 
 Before create the geometry instances the below instances need to be declared.
 
-```
+```java
   WKTReader3D wktReader = new WKTReader3D();		                  //WKT String parser
 ```
 
@@ -88,7 +88,7 @@ Things to note :
 * To change WKT string to JTS geometry, use `read()` of WKTReader3D.
 * JTS geometry doesn't have the identifier. InFactory supports the function to set the indentifier at the geometry instance. Use `edu.pnu.stem.util.GeometryUtil.setMetadata()`.
 
-```
+```java
     /*
     Create the CellSpace feature instance
     */
@@ -109,7 +109,7 @@ Things to note :
 
 The below code is to create CellSpaceBoundary feature.
 
-```
+```java
     /*
     Create the JTS Surface geometry by parsing WKT String
     */
@@ -128,7 +128,7 @@ The below function helpes to marshall IndoorGMLMap data to the xml document.
 * The second parameter means the IndoorGMLMap instance which will be changed into the XML document. By `Container.getDocument(String identifierOfDoc)` the documents are read.
 * If no path is given to this function, then the pop-up window for selecting the path of saving will be appeared after creating the XML document of IndoorGML.
 
-```
+```java
 edu.pnu.stem.binder.Mashaller.marshalDocument(null, Container.getDocument("doc1"));
 ```
 
@@ -141,7 +141,7 @@ The below code is to update the CellSpace feature. This example update new name 
   * Note :
 	The update functions in InFactory support fully-patched.
 
-```
+```java
 edu.pnu.stem.dao.CellSpaceDAO.updateCellSpace(map, "pf1", "c1", "room1", "bedroom", cg1, null, partialboundedby);
 ```
 
@@ -150,7 +150,7 @@ edu.pnu.stem.dao.CellSpaceDAO.updateCellSpace(map, "pf1", "c1", "room1", "bedroo
 The read function returns the feature class instances which are defined in InFactory.
 The detail of the feature classes will be discribed at the JavaDoc of this project.
 
-```
+```java
 edu.pnu.stem.dao.CellSpaceDAO.readCellSpace(map, "c1");
 ```
 
@@ -160,6 +160,6 @@ It works similar with the read function.
 The IndoorGMLMap instances and the identifier are needed to erase the instance.
 * Note:
 The relationships that this feature has are automatically erased inside of the delete function.
-```
+```java
 edu.pnu.stem.dao.CellSpaceDAO.deleteCellSpace(map,"c1");
 ```
