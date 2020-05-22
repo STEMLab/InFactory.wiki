@@ -4,9 +4,7 @@ Before create the features
 --------------------------
 
 You need to create the document firstly by sending this form to the server.
-```
-http://127.0.0.1:9797/documents/doc1
-```
+
 ```
 
 {
