@@ -7,7 +7,7 @@ You need to create the document firstly by sending this form to the server.
 
 ```
 {
-   "id" : "",  // identifier of IndoorGML
+   "id" : ""  // identifier of IndoorGML
 }
 ```
 
