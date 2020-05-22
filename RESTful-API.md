@@ -73,6 +73,11 @@ When the server of InFactory creats the IndoorGML document, the identifier of th
 
 -	 `{id}` : alphanumeric id which starts as a alphabet
 
+###### Example of the url
+
+```
+$ POST http://localhost:9797/documents/doc1
+```
 ###### Response
 
 -	Status : 201 CREATED / 404 NOT FOUND
@@ -128,6 +133,11 @@ The other features such as PrimalSpaceFeatures and CellSpace can be created simi
 -	`{docId}` : alphanumeric id which starts as a alphabet
 -	`{id}` : alphanumeric id which starts as a alphabet
 
+###### Example of the url
+
+```
+$ POST http://localhost:9797/documents/doc1/indoorfeatures/lf1
+```
 ###### Body
 
 -	Content-Type : "application/json"
