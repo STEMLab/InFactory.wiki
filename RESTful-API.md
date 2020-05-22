@@ -14,7 +14,7 @@ How to use
 First of all, the users need to implement their own client program which sends HTTP requests to the server. If there is no client program, it is recommended to use [InSomnia](https://insomnia.rest/), which is a debugging tool for RESTful API by by communicating HTTP request to the server program.
 
 
-![Insomnia](./insomnia.PNG "Insomnia")
+![image](https://user-images.githubusercontent.com/37997755/82647244-e0bcae80-9c50-11ea-99d7-debff23b2d91.png)
 
 ### Quick Start
 
@@ -136,7 +136,7 @@ The other features such as PrimalSpaceFeatures and CellSpace can be created simi
 ###### Example of the url
 
 ```
-$ POST http://localhost:9797/documents/doc1/indoorfeatures/lf1
+$ POST http://localhost:9797/documents/doc1/indoorfeatures/If1
 ```
 ###### Body
 
@@ -146,7 +146,7 @@ $ POST http://localhost:9797/documents/doc1/indoorfeatures/lf1
 ```json5
 {
     "docId":"doc1", 
-    "id":"lf1" 
+    "id":"If1" 
 }
 ```
 
@@ -178,7 +178,7 @@ $ POST http://localhost:9797/documents/doc1/primalspacefeatures/psf1
 ```json5
 {
     "docId":"doc1",
-    "parentId":"lf1",
+    "parentId":"If1",
     "id":"psf1"
 }
 ```
@@ -196,10 +196,12 @@ $ POST http://localhost:9797/documents/doc1/primalspacefeatures/psf1
 
 -	`{docId}` : alphanumeric id which starts as a alphabet
 -	`{id}` : alphanumeric id which starts as a alphabet
+
 ###### Example of the url
 
 ```
-$ POST http://localhost:9797/documents/doc1/cellspace/c1
+$ POST http://localhost:9797/documents/doc1/cellspace/C1
+
 ```
 
 ###### Body
@@ -209,19 +211,33 @@ $ POST http://localhost:9797/documents/doc1/cellspace/c1
 - The content of the body
 ```json5
 {
-    "docId":"doc1",
-    "parentId":"psf1",
-    "id":"c1",
-    "geometry": {
-        "type" : "Solid",
-        "coordinates" : "SOLID (( ((0 0 0, 0 1 0, 1 1 0, 1 0 0, 0 0 0)), ((0 0 0, 0 1 0, 0 1 1, 0 0 1, 0 0 0)), ((0 0 0, 1 0 0, 1 0 1, 0 0 1, 0 0 0)), ((1 1 1, 1 0 1, 0 0 1, 0 1 1, 1 1 1)), ((1 1 1, 1 0 1, 1 0 0, 1 1 0, 1 1 1)), ((1 1 1, 1 1 0, 0 1 0, 0 1 1, 1 1 1)) ))",
-        "properties" : {
-            "id" : "c1g",
-            "type" : "wkt"
-        }
-    }
+"id":"C1",
+	"parentId":"psf1",
+	"docId":"doc1",
+	"type":"CellSpace",
+	"geometry":{
+		"type":"Solid",
+		"coordinates":"SOLID ((((53.24976683924437 233.87626224093967 20, 52.72066631014385 174.43181779649524 20, 127.85294144241898 177.209595574273 20, 126.79474038421792 233.87626224093967 20, 53.24976683924437 233.87626224093967 20)), ((53.24976683924437 233.87626224093967 0, 52.72066631014385 174.43181779649524 0, 52.72066631014385 174.43181779649524 20, 53.24976683924437 233.87626224093967 20, 53.24976683924437 233.87626224093967 0)), ((52.72066631014385 174.43181779649524 0, 127.85294144241898 177.209595574273 0, 127.85294144241898 177.209595574273 20, 52.72066631014385 174.43181779649524 20, 52.72066631014385 174.43181779649524 0)), ((127.85294144241898 177.209595574273 0, 126.79474038421792 233.87626224093967 0, 126.79474038421792 233.87626224093967 20, 127.85294144241898 177.209595574273 20, 127.85294144241898 177.209595574273 0)), ((126.79474038421792 233.87626224093967 0, 53.24976683924437 233.87626224093967 0, 53.24976683924437 233.87626224093967 20, 126.79474038421792 233.87626224093967 20, 126.79474038421792 233.87626224093967 0)), ((53.24976683924437 233.87626224093967 0, 126.79474038421792 233.87626224093967 0, 127.85294144241898 177.209595574273 0, 52.72066631014385 174.43181779649524 0, 53.24976683924437 233.87626224093967 0))))",
+		"properties":{
+			"id":"CG-C1",
+			"type":"wkt",
+			"extrude":"true"
+		}
+	},
+	"properties":{
+		"name":"C1",
+		"description":"storey=\"F1\":",
+		"partialboundedBy":["B1-REVERSE"],
+		"duality":"S1",
+		"height":"20",
+		"bottom":0
+	}
 }
 ```
+
+###### Image
+
+![image](https://user-images.githubusercontent.com/37997755/82658194-89730a00-9c61-11ea-88dc-210ac88b1ec7.png)
 
 ###### Response
 
@@ -249,12 +265,12 @@ function loadDoc() {
       document.getElementById("demo").innerHTML = this.responseText;
     }
   };
-  var url = 'http://localhost:9797/documents/doc1/cellspace/c1';
+  var url = 'http://localhost:9797/documents/doc1/cellspace/C1';
   var contentType = 'application/json';
  var data = {
     "docId":"doc1",
     "parentId":"psf1",
-    "id":"c1",
+    "id":"C1",
     "geometry": {
         "type" : "Solid",
         "coordinates" : "SOLID (( ((0 0 0, 0 1 0, 1 1 0, 1 0 0, 0 0 0)), ((0 0 0, 0 1 0, 0 1 1, 0 0 1, 0 0 0)), ((0 0 0, 1 0 0, 1 0 1, 0 0 1, 0 0 0)), ((1 1 1, 1 0 1, 0 0 1, 0 1 1, 1 1 1)), ((1 1 1, 1 0 1, 1 0 0, 1 1 0, 1 1 1)), ((1 1 1, 1 1 0, 0 1 0, 0 1 1, 1 1 1)) ))",
@@ -274,6 +290,309 @@ function loadDoc() {
 </html>
 
 ```
+##### 3.5. Create CellSpaceBoundary
+
+###### URL
+
+`https://{baseurl}/documents/{docId}/cellspaceboundary/{id}`
+
+-	`{docId}` : alphanumeric id which starts as a alphabet
+-	`{id}` : alphanumeric id which starts as a alphabet
+
+###### Example of the url
+
+```
+$ POST http://localhost:9797/documents/doc1/cellspaceboundary/B1
+```
+
+###### Body
+
+-	Content-Type : "application/json"
+-	Accept : "application/json"
+- The content of the body
+```json5
+{
+	"id":"B1",
+	"parentId":"psf1",
+	"docId":"doc1",
+	"type":"CellSpaceBoundary",
+	"geometry":{
+		"type":"Surface",
+		"coordinates":"POLYGON ((106.14946783939612 176.40717841641478 0, 90.29610749150903 175.82105065707387 0, 75.4438161421153 175.2719342515505 0, 75.4438161421153 175.2719342515505 15, 90.29610749150903 175.82105065707387 15, 106.14946783939612 176.40717841641478 15, 106.14946783939612 176.40717841641478 0))",
+		"properties":{
+			"id":"CBG-B1",
+			"height":"",
+			"type":"wkt",
+			"extrude":"false"
+		}
+	},
+	"properties":{
+		"name":"B1",
+		"description":"",
+		"duality":"T2"
+	}
+}
+```
+
+###### Image
+
+![image](https://user-images.githubusercontent.com/37997755/82657491-63009f00-9c60-11ea-8a4b-b658b4192eed.png)
+
+###### Response
+
+-	Status : 201 created / 404 NOT FOUND
+-	Content-Type : None
+
+##### 3.6. Create MultiLayerdGraph
+
+###### URL
+
+`https://{baseurl}/documents/{docId}/multilayeredgraph/{id}`
+
+-	`{docId}` : alphanumeric id which starts as a alphabet
+-	`{id}` : alphanumeric id which starts as a alphabet
+
+###### Example of the url
+
+```
+$ POST http://localhost:9797/documents/doc1/multilayeredgraph/MLG1
+```
+
+###### Body
+
+-	Content-Type : "application/json"
+-	Accept : "application/json"
+- The content of the body
+```json5
+{"docId":"doc1","parentId":"If1","id":"MLG1"}
+```
+
+###### Response
+
+-	Status : 201 created / 404 NOT FOUND
+-	Content-Type : None
+
+##### 3.7. Create SpaceLayers
+
+###### URL
+
+`https://{baseurl}/documents/{docId}/spacelayers/{id}`
+
+-	`{docId}` : alphanumeric id which starts as a alphabet
+-	`{id}` : alphanumeric id which starts as a alphabet
+
+###### Example of the url
+
+```
+$ POST http://localhost:9797/documents/doc1/spacelayers/SLs1
+```
+
+###### Body
+
+-	Content-Type : "application/json"
+-	Accept : "application/json"
+- The content of the body
+```json5
+{"docId":"doc1","parentId":"MLG1","id":"SLs1"}
+```
+
+###### Response
+
+-	Status : 201 created / 404 NOT FOUND
+-	Content-Type : None
+
+
+##### 3.8. Create SpaceLayer
+
+###### URL
+
+`https://{baseurl}/documents/{docId}/spacelayer/{id}`
+
+-	`{docId}` : alphanumeric id which starts as a alphabet
+-	`{id}` : alphanumeric id which starts as a alphabet
+
+###### Example of the url
+
+```
+$ POST http://localhost:9797/documents/doc1/spacelayer/base
+```
+
+###### Body
+
+-	Content-Type : "application/json"
+-	Accept : "application/json"
+- The content of the body
+```json5
+{"docId":"doc1","parentId":"SLs1","id":"base"}
+```
+
+###### Response
+
+-	Status : 201 created / 404 NOT FOUND
+-	Content-Type : None
+
+##### 3.9. Create Nodes
+
+###### URL
+
+`https://{baseurl}/documents/{docId}/nodes/{id}`
+
+-	`{docId}` : alphanumeric id which starts as a alphabet
+-	`{id}` : alphanumeric id which starts as a alphabet
+
+###### Example of the url
+
+```
+$ POST http://localhost:9797/documents/doc1/nodes/node1
+```
+
+###### Body
+
+-	Content-Type : "application/json"
+-	Accept : "application/json"
+- The content of the body
+```json5
+{"docId":"doc1","parentId":"base","id":"node1"}
+```
+
+###### Response
+
+-	Status : 201 created / 404 NOT FOUND
+-	Content-Type : None
+
+##### 3.10. Create Edges
+
+###### URL
+
+`https://{baseurl}/documents/{docId}/edges/{id}`
+
+-	`{docId}` : alphanumeric id which starts as a alphabet
+-	`{id}` : alphanumeric id which starts as a alphabet
+
+###### Example of the url
+
+```
+$ POST http://localhost:9797/documents/doc1/edges/edge1
+```
+
+###### Body
+
+-	Content-Type : "application/json"
+-	Accept : "application/json"
+- The content of the body
+```json5
+{"docId":"doc1","parentId":"base","id":"edge1"}
+```
+
+###### Response
+
+-	Status : 201 created / 404 NOT FOUND
+-	Content-Type : None
+
+##### 3.11. Create State
+
+###### URL
+
+`https://{baseurl}/documents/{docId}/state/{id}`
+
+-	`{docId}` : alphanumeric id which starts as a alphabet
+-	`{id}` : alphanumeric id which starts as a alphabet
+
+###### Example of the url
+
+```
+$ POST http://localhost:9797/documents/doc1/state/S1
+```
+
+###### Body
+
+-	Content-Type : "application/json"
+-	Accept : "application/json"
+- The content of the body
+```json5
+{
+	"id":"S1",
+	"parentId":"node1",
+	"docId":"doc1",
+	"type":"State",
+	"geometry":{
+		"type":"Point",
+		"coordinates":"POINT (89.8617866296617 204.73888960423105 0)",
+		"properties":{
+			"id":"SG-S1",
+			"type":"wkt"
+		}
+	},
+	"properties":{
+		"name":"S1",
+		"description":"",
+		"duality":"C1",
+		"connects":["T1","T2"]
+	}
+}
+```
+###### Image
+![image](https://user-images.githubusercontent.com/37997755/82662435-cdb5d880-9c68-11ea-98b5-d1c1aee46cb7.png)
+
+###### Response
+
+-	Status : 201 created / 404 NOT FOUND
+-	Content-Type : None
+
+
+
+##### 3.12. Create Transition
+
+###### URL
+
+`https://{baseurl}/documents/{docId}/transition/{id}`
+
+-	`{docId}` : alphanumeric id which starts as a alphabet
+-	`{id}` : alphanumeric id which starts as a alphabet
+
+###### Example of the url
+
+```
+$ POST http://localhost:9797/documents/doc1/transition/T1
+```
+
+###### Body
+
+-	Content-Type : "application/json"
+-	Accept : "application/json"
+- The content of the body
+```json5
+{
+	"id":"T1",
+	"parentId":"edge1",
+	"docId":"doc1",
+	"type":"Transition",
+	"geometry":{
+		"type":"LineString",
+		"coordinates":"LINESTRING (89.8617866296617 204.73888960423105 0, 90.29610749150903 175.82105065707387 0, 90.53961641578336 148.6992934632883 0)",
+		"properties":{
+			"id":"TG-T1",
+			"type":"wkt"
+		}
+	},
+	"properties":{
+		"connects":["S1","S2"],
+		"name":"T1",
+		"description":"",
+		"duality":"B1"
+	}
+}
+```
+###### Image
+![image](https://user-images.githubusercontent.com/37997755/82664518-d4dee580-9c6c-11ea-8015-cd413bd346e5.png)
+
+###### Response
+
+-	Status : 201 created / 404 NOT FOUND
+-	Content-Type : None
+
+
+
 
 #### 4. GET
 
@@ -315,7 +634,6 @@ function loadDoc() {
 </html>
 ```
 
-
 ##### 4.1. GET documents
 
 When the users send this request to the InFactory server then the server return the XML document. If there is schema error at the data in the server, then the predefined error will be returned.
@@ -343,7 +661,7 @@ When the users send this request to the InFactory server then the server return 
     xmlns:xlink="http://www.w3.org/1999/xlink"
     xmlns="http://www.opengis.net/indoorgml/1.0/core"
     xmlns:navi="http://www.opengis.net/indoorgml/1.0/navigation"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" gml:id="lf1" xsi:schemaLocation="http://www.opengis.net/indoorgml/1.0/core http://schemas.opengis.net/indoorgml/1.0/indoorgmlcore.xsd http://www.opengis.net/indoorgml/1.0/navigation http://schemas.opengis.net/indoorgml/1.0/indoorgmlnavi.xsd">
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" gml:id="If1" xsi:schemaLocation="http://www.opengis.net/indoorgml/1.0/core http://schemas.opengis.net/indoorgml/1.0/indoorgmlcore.xsd http://www.opengis.net/indoorgml/1.0/navigation http://schemas.opengis.net/indoorgml/1.0/indoorgmlnavi.xsd">
     <gml:boundedBy xsi:nil="true"/>
     <primalSpaceFeatures>
         <PrimalSpaceFeatures gml:id="psf1">
