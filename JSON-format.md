@@ -9,7 +9,7 @@ http://127.0.0.1:9797/documents/doc1
 ```
 ```
 {
-   "id" : ""  // identifier of IndoorGML
+   "id" : "doc1"  // identifier of IndoorGML
 }
 ```
 
