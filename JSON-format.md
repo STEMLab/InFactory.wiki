@@ -7,10 +7,7 @@ You need to create the document firstly by sending this form to the server.
 
 ```
 {
-   "docId" : "", // which document contains this elements
-   "type" : "", // which type of IndoorGML complex feature
    "id" : "",  // identifier of IndoorGML
-   "parentId" : ""  // the identifier of the element which has the association relationship with this element.
 }
 ```
 
