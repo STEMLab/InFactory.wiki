@@ -145,8 +145,8 @@ $ POST http://localhost:9797/documents/doc1/indoorfeatures/lf1
 - The content of the body
 ```json5
 {
-    "docId":"doc1", //the id of the document which this elements are contained.
-    "id":"lf1" //the id of the feature.
+    "docId":"doc1", 
+    "id":"lf1" 
 }
 ```
 
@@ -167,7 +167,7 @@ $ POST http://localhost:9797/documents/doc1/indoorfeatures/lf1
 ###### Example of the url
 
 ```
-$ POST http://localhost:9797/documents/doc1/primalspacefeatures/pf1
+$ POST http://localhost:9797/documents/doc1/primalspacefeatures/psf1
 ```
 
 ###### Body
@@ -196,6 +196,11 @@ $ POST http://localhost:9797/documents/doc1/primalspacefeatures/pf1
 
 -	`{docId}` : alphanumeric id which starts as a alphabet
 -	`{id}` : alphanumeric id which starts as a alphabet
+###### Example of the url
+
+```
+$ POST http://localhost:9797/documents/doc1/cellspace/c1
+```
 
 ###### Body
 
