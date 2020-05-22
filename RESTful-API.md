@@ -157,7 +157,7 @@ The other features such as PrimalSpaceFeatures and CellSpace can be created simi
 ###### Example of the url
 
 ```
-$ POST http://localhost:9797/documents/doc1primalspacefeatures/pf1
+$ POST http://localhost:9797/documents/doc1/primalspacefeatures/pf1
 ```
 
 ###### Body
