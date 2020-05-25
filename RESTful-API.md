@@ -1,7 +1,7 @@
 Introduction
 ------------
 
-The users can use InFactory regardless of the development environment via RESTful API of InFactory. RESTful API is based on CRUD function on IndoorGML complex features. Users can create IndoorGML by writing their own indoor space information according to the predefined JSON(Javascript Object Notation) based form.
+The users can use InFactory regardless of the development environment via RESTful API of InFactory. RESTful API is based on CRUD function on IndoorGML complex features. Users can create IndoorGML by writing their own indoor space information according to the predefined JSON(Javascript Object Notation) based form. Please note that the current version of InFactory supports one user per each InFactory server instance.
 
 JSON format
 -----------
@@ -19,7 +19,7 @@ First of all, the users need to implement their own client program which sends H
 ### Quick Start
 
 #### Terms
-* POST: Request to create a new entity including a document and the features in IndoorGML
+* POST: Request to create a new entity including a document and features in IndoorGML
 * GET:  Retrieve information from InFactory server.
 * PUT: Request to update the existing entity. InFactory supports fully-patched Update.
 * DELETE: Request to remove a resource; however, the resource does not have to be removed immediately.
@@ -31,8 +31,8 @@ First of all, the users need to implement their own client program which sends H
 * The sample code based on HTML and Javascript. Copy and paste it at a blank file, save it, and open it.
 
 #### 1. How to run InFactory server
-After installing Infactory as explained in [Readme](https://github.com/STEMLab/InFactory/blob/master/README.md),
-you have to make InFactory server ready to receive the HTTP requests from your client.
+After installing InFactory as explained in [Readme](https://github.com/STEMLab/InFactory/blob/master/README.md),
+you have to make the InFactory server ready to receive the HTTP requests from your client.
 
 ```
 $ mvn clean install
@@ -596,9 +596,9 @@ $ POST http://localhost:9797/documents/doc1/transition/T1
 
 #### 4. GET
 
-After creating the IndoorGML document, the users can download the document by the InFactory server.
-Or the users can get each features of IndoorGML elements.
-In this section, how to get the IndoorGML document and the single CellSpace features.
+After creating the IndoorGML document, the users can download the document from the InFactory server.
+Or the users can get each feature of IndoorGML elements.
+In this section, we will explain how to get the IndoorGML document and a single CellSpace feature.
 
 ###### Example code of Javascript
 
@@ -636,7 +636,7 @@ function loadDoc() {
 
 ##### 4.1. GET documents
 
-When the users send this request to the InFactory server then the server return the XML document. If there is schema error at the data in the server, then the predefined error will be returned.
+When the users send this request to the InFactory server, then the server return the XML document. If there is any schema error at the data in the server, then the predefined error will be returned.
 
 ###### URL
 
@@ -764,11 +764,11 @@ When the users send this request to the InFactory server then the server return 
 </IndoorFeatures>
 
 ```
-Figure 2. the XML document received as the result of the GET request.
+Figure 2. the XML document received as the result of GET request.
 
 ##### 4.2. GET CellSpace
 
-When the server of InFactory receives the request which asks the server to return the feature of IndoorGML, the server will return the data of the feature in the JSON format defined at [JSON format](https://github.com/STEMLab/InFactory/wiki/JSON-format).
+When the server of InFactory receives a request that asks the server to return a feature of IndoorGML, the server will return the data of the feature in the JSON format defined at [JSON format](https://github.com/STEMLab/InFactory/wiki/JSON-format).
 
 
 ###### URL
@@ -882,8 +882,8 @@ function loadDoc() {
 
 #### 6. DELETE
 
-When the server of InFactory receives this request for deleting the document, then the document is deleted fully.
-If the server receives this request for deleting the feature in IndoorGML, then the feature is deleted fully.
+When the server of InFactory receives this request for deleting the document, then the document is deleted.
+If the server receives this request for deleting a feature in IndoorGML, then only the feature is deleted.
 This example removes CellSpace "c1" at the server.
 
 ###### Example code with Javascript
