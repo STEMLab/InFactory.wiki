@@ -201,7 +201,6 @@ $ POST http://localhost:9797/documents/doc1/primalspacefeatures/psf1
 
 ```
 $ POST http://localhost:9797/documents/doc1/cellspace/C1
-
 ```
 
 ###### Body
@@ -209,6 +208,7 @@ $ POST http://localhost:9797/documents/doc1/cellspace/C1
 -	Content-Type : "application/json"
 -	Accept : "application/json"
 - The content of the body
+
 ```json5
 {
 "id":"C1",
@@ -235,9 +235,42 @@ $ POST http://localhost:9797/documents/doc1/cellspace/C1
 }
 ```
 
-###### Image
+###### Image 
 
 ![image](https://user-images.githubusercontent.com/37997755/82658194-89730a00-9c61-11ea-88dc-210ac88b1ec7.png)
+
+###### Example of CellSpace
+###### Url
+```
+$ POST http://localhost:9797/documents/doc1/cellspace/C2
+```
+###### Body
+```json5
+{
+	"id":"C2",
+	"parentId":"psf1",
+	"docId":"doc1",
+	"type":"CellSpace",
+	"geometry":{
+		"type":"Solid",
+		"coordinates":"SOLID ((((52.72066631014385 174.43181779649524 20, 53.778867368344905 120.54292890760634 20, 127.32384091331845 122.20959557427301 20, 127.85294144241898 177.209595574273 20, 52.72066631014385 174.43181779649524 20)), ((52.72066631014385 174.43181779649524 0, 53.778867368344905 120.54292890760634 0, 53.778867368344905 120.54292890760634 20, 52.72066631014385 174.43181779649524 20, 52.72066631014385 174.43181779649524 0)), ((53.778867368344905 120.54292890760634 0, 127.32384091331845 122.20959557427301 0, 127.32384091331845 122.20959557427301 20, 53.778867368344905 120.54292890760634 20, 53.778867368344905 120.54292890760634 0)), ((127.32384091331845 122.20959557427301 0, 127.85294144241898 177.209595574273 0, 127.85294144241898 177.209595574273 20, 127.32384091331845 122.20959557427301 20, 127.32384091331845 122.20959557427301 0)), ((127.85294144241898 177.209595574273 0, 52.72066631014385 174.43181779649524 0, 52.72066631014385 174.43181779649524 20, 127.85294144241898 177.209595574273 20, 127.85294144241898 177.209595574273 0)), ((52.72066631014385 174.43181779649524 0, 127.85294144241898 177.209595574273 0, 127.32384091331845 122.20959557427301 0, 53.778867368344905 120.54292890760634 0, 52.72066631014385 174.43181779649524 0))))",
+		"properties":{
+			"id":"CG-C2",
+			"type":"wkt",
+			"extrude":"true"}
+	},
+	"properties":{
+		"name":"C2",
+		"description":"storey=\"F1\":",
+		"partialboundedBy":["B1"],
+		"duality":"S2",
+		"height":"20",
+		"bottom":0}
+}
+```
+###### Image
+
+![image](https://user-images.githubusercontent.com/37997755/82852374-c5e28680-9f3d-11ea-9ca5-2a32fcacd92c.png)
 
 ###### Response
 
@@ -310,6 +343,7 @@ $ POST http://localhost:9797/documents/doc1/cellspaceboundary/B1
 -	Content-Type : "application/json"
 -	Accept : "application/json"
 - The content of the body
+
 ```json5
 {
 	"id":"B1",
@@ -336,7 +370,7 @@ $ POST http://localhost:9797/documents/doc1/cellspaceboundary/B1
 
 ###### Image
 
-![image](https://user-images.githubusercontent.com/37997755/82657491-63009f00-9c60-11ea-8a4b-b658b4192eed.png)
+![image](https://user-images.githubusercontent.com/37997755/82853068-9765ab00-9f3f-11ea-9cec-ece85deeab4a.png)
 
 ###### Response
 
@@ -532,7 +566,40 @@ $ POST http://localhost:9797/documents/doc1/state/S1
 }
 ```
 ###### Image
-![image](https://user-images.githubusercontent.com/37997755/82662435-cdb5d880-9c68-11ea-98b5-d1c1aee46cb7.png)
+![image](https://user-images.githubusercontent.com/37997755/82853239-2c68a400-9f40-11ea-9a9e-7aadc8ccdc7a.png)
+
+###### Example of State
+
+###### Url
+```
+$ POST http://localhost:9797/documents/doc1/state/S2
+```
+###### Body
+```json5
+{
+	"id":"S2",
+	"parentId":"node1",
+	"docId":"doc1",
+	"type":"State",
+	"geometry":{
+		"type":"Point",
+		"coordinates":"POINT (90.53961641578336 148.6992934632883 0)",
+		"properties":{
+			"id":"SG-S2",
+			"type":"wkt"
+		}
+	},
+	"properties":{
+		"name":"S2",
+		"description":"",
+		"duality":"C2",
+		"connects":["T1","T2"]
+	}
+}
+```
+###### Image
+![image](https://user-images.githubusercontent.com/37997755/82853497-e6601000-9f40-11ea-8999-7157000089dd.png)
+
 
 ###### Response
 
