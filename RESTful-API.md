@@ -723,112 +723,306 @@ When the users send this request to the InFactory server, then the server return
 -	Content-Type : "application/xml"
 
 ```xml
-<IndoorFeatures
-    xmlns:gml="http://www.opengis.net/gml/3.2"
-    xmlns:xlink="http://www.w3.org/1999/xlink"
-    xmlns="http://www.opengis.net/indoorgml/1.0/core"
-    xmlns:navi="http://www.opengis.net/indoorgml/1.0/navigation"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" gml:id="If1" xsi:schemaLocation="http://www.opengis.net/indoorgml/1.0/core http://schemas.opengis.net/indoorgml/1.0/indoorgmlcore.xsd http://www.opengis.net/indoorgml/1.0/navigation http://schemas.opengis.net/indoorgml/1.0/indoorgmlnavi.xsd">
-    <gml:boundedBy xsi:nil="true"/>
-    <primalSpaceFeatures>
-        <PrimalSpaceFeatures gml:id="psf1">
+<core:IndoorFeatures
+  xmlns:gml="http://www.opengis.net/gml/3.2"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns:core="http://www.opengis.net/indoorgml/1.0/core"
+  xmlns:navi="http://www.opengis.net/indoorgml/1.0/navigation"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" gml:id="If1" xsi:schemaLocation="http://www.opengis.net/indoorgml/1.0/core http://schemas.opengis.net/indoorgml/1.0/indoorgmlcore.xsd http://www.opengis.net/indoorgml/1.0/navigation http://schemas.opengis.net/indoorgml/1.0/indoorgmlnavi.xsd">
+  <gml:boundedBy xsi:nil="true"/>
+  <core:primalSpaceFeatures>
+    <core:PrimalSpaceFeatures gml:id="psf1">
+      <gml:boundedBy xsi:nil="true"/>
+      <core:cellSpaceMember>
+        <core:CellSpace gml:id="C1">
+          <gml:description>storey="F1":</gml:description>
+          <gml:name>C1</gml:name>
+          <gml:boundedBy xsi:nil="true"/>
+          <core:cellSpaceGeometry>
+            <core:Geometry3D>
+              <gml:Solid gml:id="CG-C1">
+                <gml:exterior>
+                  <gml:Shell>
+                    <gml:surfaceMember>
+                      <gml:Polygon gml:id="Poly6b53074d-d024-4b6f-9147-293c54a71d05">
+                        <gml:exterior>
+                          <gml:LinearRing>
+                            <gml:pos srsDimension="3">53.24976683924437 233.87626224093967 20.0</gml:pos>
+                            <gml:pos srsDimension="3">52.72066631014385 174.43181779649524 20.0</gml:pos>
+                            <gml:pos srsDimension="3">127.85294144241898 177.209595574273 20.0</gml:pos>
+                            <gml:pos srsDimension="3">126.79474038421792 233.87626224093967 20.0</gml:pos>
+                            <gml:pos srsDimension="3">53.24976683924437 233.87626224093967 20.0</gml:pos>
+                          </gml:LinearRing>
+                        </gml:exterior>
+                      </gml:Polygon>
+                    </gml:surfaceMember>
+                    <gml:surfaceMember>
+                      <gml:Polygon gml:id="Poly28eb5e69-ef03-49dd-83d2-8a27824a5225">
+                        <gml:exterior>
+                          <gml:LinearRing>
+                            <gml:pos srsDimension="3">53.24976683924437 233.87626224093967 0.0</gml:pos>
+                            <gml:pos srsDimension="3">52.72066631014385 174.43181779649524 0.0</gml:pos>
+                            <gml:pos srsDimension="3">52.72066631014385 174.43181779649524 20.0</gml:pos>
+                            <gml:pos srsDimension="3">53.24976683924437 233.87626224093967 20.0</gml:pos>
+                            <gml:pos srsDimension="3">53.24976683924437 233.87626224093967 0.0</gml:pos>
+                          </gml:LinearRing>
+                        </gml:exterior>
+                      </gml:Polygon>
+                    </gml:surfaceMember>
+                    <gml:surfaceMember>
+                      <gml:Polygon gml:id="Polyc2ee1462-9869-4c04-9d27-17347419b8c7">
+                        <gml:exterior>
+                          <gml:LinearRing>
+                            <gml:pos srsDimension="3">52.72066631014385 174.43181779649524 0.0</gml:pos>
+                            <gml:pos srsDimension="3">127.85294144241898 177.209595574273 0.0</gml:pos>
+                            <gml:pos srsDimension="3">127.85294144241898 177.209595574273 20.0</gml:pos>
+                            <gml:pos srsDimension="3">52.72066631014385 174.43181779649524 20.0</gml:pos>
+                            <gml:pos srsDimension="3">52.72066631014385 174.43181779649524 0.0</gml:pos>
+                          </gml:LinearRing>
+                        </gml:exterior>
+                      </gml:Polygon>
+                    </gml:surfaceMember>
+                    <gml:surfaceMember>
+                      <gml:Polygon gml:id="Poly218b50f9-1fb5-49d6-997e-0f60bd4ee8f8">
+                        <gml:exterior>
+                          <gml:LinearRing>
+                            <gml:pos srsDimension="3">127.85294144241898 177.209595574273 0.0</gml:pos>
+                            <gml:pos srsDimension="3">126.79474038421792 233.87626224093967 0.0</gml:pos>
+                            <gml:pos srsDimension="3">126.79474038421792 233.87626224093967 20.0</gml:pos>
+                            <gml:pos srsDimension="3">127.85294144241898 177.209595574273 20.0</gml:pos>
+                            <gml:pos srsDimension="3">127.85294144241898 177.209595574273 0.0</gml:pos>
+                          </gml:LinearRing>
+                        </gml:exterior>
+                      </gml:Polygon>
+                    </gml:surfaceMember>
+                    <gml:surfaceMember>
+                      <gml:Polygon gml:id="Poly08dccc6f-44e8-4040-abd6-7e02b9e42ec3">
+                        <gml:exterior>
+                          <gml:LinearRing>
+                            <gml:pos srsDimension="3">126.79474038421792 233.87626224093967 0.0</gml:pos>
+                            <gml:pos srsDimension="3">53.24976683924437 233.87626224093967 0.0</gml:pos>
+                            <gml:pos srsDimension="3">53.24976683924437 233.87626224093967 20.0</gml:pos>
+                            <gml:pos srsDimension="3">126.79474038421792 233.87626224093967 20.0</gml:pos>
+                            <gml:pos srsDimension="3">126.79474038421792 233.87626224093967 0.0</gml:pos>
+                          </gml:LinearRing>
+                        </gml:exterior>
+                      </gml:Polygon>
+                    </gml:surfaceMember>
+                    <gml:surfaceMember>
+                      <gml:Polygon gml:id="Polydd8182a2-3f49-4490-9057-0fe87eb2800d">
+                        <gml:exterior>
+                          <gml:LinearRing>
+                            <gml:pos srsDimension="3">53.24976683924437 233.87626224093967 0.0</gml:pos>
+                            <gml:pos srsDimension="3">126.79474038421792 233.87626224093967 0.0</gml:pos>
+                            <gml:pos srsDimension="3">127.85294144241898 177.209595574273 0.0</gml:pos>
+                            <gml:pos srsDimension="3">52.72066631014385 174.43181779649524 0.0</gml:pos>
+                            <gml:pos srsDimension="3">53.24976683924437 233.87626224093967 0.0</gml:pos>
+                          </gml:LinearRing>
+                        </gml:exterior>
+                      </gml:Polygon>
+                    </gml:surfaceMember>
+                  </gml:Shell>
+                </gml:exterior>
+              </gml:Solid>
+            </core:Geometry3D>
+          </core:cellSpaceGeometry>
+          <core:duality xlink:href="#S1"/>
+          <core:partialboundedBy xlink:href="#B1-REVERSE"/>
+        </core:CellSpace>
+      </core:cellSpaceMember>
+      <core:cellSpaceMember>
+        <core:CellSpace gml:id="C2">
+          <gml:description>storey="F1":</gml:description>
+          <gml:name>C2</gml:name>
+          <gml:boundedBy xsi:nil="true"/>
+          <core:cellSpaceGeometry>
+            <core:Geometry3D>
+              <gml:Solid gml:id="CG-C2">
+                <gml:exterior>
+                  <gml:Shell>
+                    <gml:surfaceMember>
+                      <gml:Polygon gml:id="Polybd128c9a-b3b4-4b4b-be36-5e29bd5bbe1f">
+                        <gml:exterior>
+                          <gml:LinearRing>
+                            <gml:pos srsDimension="3">52.72066631014385 174.43181779649524 20.0</gml:pos>
+                            <gml:pos srsDimension="3">53.778867368344905 120.54292890760634 20.0</gml:pos>
+                            <gml:pos srsDimension="3">127.32384091331845 122.20959557427301 20.0</gml:pos>
+                            <gml:pos srsDimension="3">127.85294144241898 177.209595574273 20.0</gml:pos>
+                            <gml:pos srsDimension="3">52.72066631014385 174.43181779649524 20.0</gml:pos>
+                          </gml:LinearRing>
+                        </gml:exterior>
+                      </gml:Polygon>
+                    </gml:surfaceMember>
+                    <gml:surfaceMember>
+                      <gml:Polygon gml:id="Poly71bd9da2-76bf-4e3a-8262-3a82bfaaabf7">
+                        <gml:exterior>
+                          <gml:LinearRing>
+                            <gml:pos srsDimension="3">52.72066631014385 174.43181779649524 0.0</gml:pos>
+                            <gml:pos srsDimension="3">53.778867368344905 120.54292890760634 0.0</gml:pos>
+                            <gml:pos srsDimension="3">53.778867368344905 120.54292890760634 20.0</gml:pos>
+                            <gml:pos srsDimension="3">52.72066631014385 174.43181779649524 20.0</gml:pos>
+                            <gml:pos srsDimension="3">52.72066631014385 174.43181779649524 0.0</gml:pos>
+                          </gml:LinearRing>
+                        </gml:exterior>
+                      </gml:Polygon>
+                    </gml:surfaceMember>
+                    <gml:surfaceMember>
+                      <gml:Polygon gml:id="Poly8b1b45ea-a2d8-48a1-8711-5551593979a3">
+                        <gml:exterior>
+                          <gml:LinearRing>
+                            <gml:pos srsDimension="3">53.778867368344905 120.54292890760634 0.0</gml:pos>
+                            <gml:pos srsDimension="3">127.32384091331845 122.20959557427301 0.0</gml:pos>
+                            <gml:pos srsDimension="3">127.32384091331845 122.20959557427301 20.0</gml:pos>
+                            <gml:pos srsDimension="3">53.778867368344905 120.54292890760634 20.0</gml:pos>
+                            <gml:pos srsDimension="3">53.778867368344905 120.54292890760634 0.0</gml:pos>
+                          </gml:LinearRing>
+                        </gml:exterior>
+                      </gml:Polygon>
+                    </gml:surfaceMember>
+                    <gml:surfaceMember>
+                      <gml:Polygon gml:id="Polye9acb3dd-6bfc-43c4-b7fd-19d393f0e7be">
+                        <gml:exterior>
+                          <gml:LinearRing>
+                            <gml:pos srsDimension="3">127.32384091331845 122.20959557427301 0.0</gml:pos>
+                            <gml:pos srsDimension="3">127.85294144241898 177.209595574273 0.0</gml:pos>
+                            <gml:pos srsDimension="3">127.85294144241898 177.209595574273 20.0</gml:pos>
+                            <gml:pos srsDimension="3">127.32384091331845 122.20959557427301 20.0</gml:pos>
+                            <gml:pos srsDimension="3">127.32384091331845 122.20959557427301 0.0</gml:pos>
+                          </gml:LinearRing>
+                        </gml:exterior>
+                      </gml:Polygon>
+                    </gml:surfaceMember>
+                    <gml:surfaceMember>
+                      <gml:Polygon gml:id="Polyd2cc0c48-8564-4284-a9f5-c9ea4722dbcb">
+                        <gml:exterior>
+                          <gml:LinearRing>
+                            <gml:pos srsDimension="3">127.85294144241898 177.209595574273 0.0</gml:pos>
+                            <gml:pos srsDimension="3">52.72066631014385 174.43181779649524 0.0</gml:pos>
+                            <gml:pos srsDimension="3">52.72066631014385 174.43181779649524 20.0</gml:pos>
+                            <gml:pos srsDimension="3">127.85294144241898 177.209595574273 20.0</gml:pos>
+                            <gml:pos srsDimension="3">127.85294144241898 177.209595574273 0.0</gml:pos>
+                          </gml:LinearRing>
+                        </gml:exterior>
+                      </gml:Polygon>
+                    </gml:surfaceMember>
+                    <gml:surfaceMember>
+                      <gml:Polygon gml:id="Poly3d9baf86-e752-4659-b600-47a99e0e2e38">
+                        <gml:exterior>
+                          <gml:LinearRing>
+                            <gml:pos srsDimension="3">52.72066631014385 174.43181779649524 0.0</gml:pos>
+                            <gml:pos srsDimension="3">127.85294144241898 177.209595574273 0.0</gml:pos>
+                            <gml:pos srsDimension="3">127.32384091331845 122.20959557427301 0.0</gml:pos>
+                            <gml:pos srsDimension="3">53.778867368344905 120.54292890760634 0.0</gml:pos>
+                            <gml:pos srsDimension="3">52.72066631014385 174.43181779649524 0.0</gml:pos>
+                          </gml:LinearRing>
+                        </gml:exterior>
+                      </gml:Polygon>
+                    </gml:surfaceMember>
+                  </gml:Shell>
+                </gml:exterior>
+              </gml:Solid>
+            </core:Geometry3D>
+          </core:cellSpaceGeometry>
+          <core:duality xlink:href="#S2"/>
+          <core:partialboundedBy xlink:href="#B1"/>
+        </core:CellSpace>
+      </core:cellSpaceMember>
+      <core:cellSpaceBoundaryMember>
+        <core:CellSpaceBoundary gml:id="B1">
+          <gml:description></gml:description>
+          <gml:name>B1</gml:name>
+          <gml:boundedBy xsi:nil="true"/>
+          <core:duality xlink:href="#T1"/>
+          <core:cellSpaceBoundaryGeometry>
+            <core:geometry3D>
+              <gml:Polygon gml:id="CBG-B1">
+                <gml:exterior>
+                  <gml:LinearRing>
+                    <gml:pos srsDimension="3">106.14946783939612 176.40717841641478 0.0</gml:pos>
+                    <gml:pos srsDimension="3">90.29610749150903 175.82105065707387 0.0</gml:pos>
+                    <gml:pos srsDimension="3">75.4438161421153 175.2719342515505 0.0</gml:pos>
+                    <gml:pos srsDimension="3">75.4438161421153 175.2719342515505 15.0</gml:pos>
+                    <gml:pos srsDimension="3">90.29610749150903 175.82105065707387 15.0</gml:pos>
+                    <gml:pos srsDimension="3">106.14946783939612 176.40717841641478 15.0</gml:pos>
+                    <gml:pos srsDimension="3">106.14946783939612 176.40717841641478 0.0</gml:pos>
+                  </gml:LinearRing>
+                </gml:exterior>
+              </gml:Polygon>
+            </core:geometry3D>
+          </core:cellSpaceBoundaryGeometry>
+        </core:CellSpaceBoundary>
+      </core:cellSpaceBoundaryMember>
+    </core:PrimalSpaceFeatures>
+  </core:primalSpaceFeatures>
+  <core:multiLayeredGraph>
+    <core:MultiLayeredGraph gml:id="MLG1">
+      <gml:boundedBy xsi:nil="true"/>
+      <core:spaceLayers gml:id="SLs1">
+        <gml:boundedBy xsi:nil="true"/>
+        <core:spaceLayerMember>
+          <core:SpaceLayer gml:id="base">
             <gml:boundedBy xsi:nil="true"/>
-            <cellSpaceMember>
-                <CellSpace gml:id="c1">
-                    <gml:boundedBy xsi:nil="true"/>
-                    <cellSpaceGeometry>
-                        <Geometry3D>
-                            <gml:Solid gml:id="c1g">
-                                <gml:exterior>
-                                    <gml:Shell>
-                                        <gml:surfaceMember>
-                                            <gml:Polygon>
-                                                <gml:exterior>
-                                                    <gml:LinearRing>
-                                                        <gml:pos srsDimension="3">0.0 0.0 0.0</gml:pos>
-                                                        <gml:pos srsDimension="3">0.0 1.0 0.0</gml:pos>
-                                                        <gml:pos srsDimension="3">1.0 1.0 0.0</gml:pos>
-                                                        <gml:pos srsDimension="3">1.0 0.0 0.0</gml:pos>
-                                                        <gml:pos srsDimension="3">0.0 0.0 0.0</gml:pos>
-                                                    </gml:LinearRing>
-                                                </gml:exterior>
-                                            </gml:Polygon>
-                                        </gml:surfaceMember>
-                                        <gml:surfaceMember>
-                                            <gml:Polygon>
-                                                <gml:exterior>
-                                                    <gml:LinearRing>
-                                                        <gml:pos srsDimension="3">0.0 0.0 0.0</gml:pos>
-                                                        <gml:pos srsDimension="3">0.0 1.0 0.0</gml:pos>
-                                                        <gml:pos srsDimension="3">0.0 1.0 1.0</gml:pos>
-                                                        <gml:pos srsDimension="3">0.0 0.0 1.0</gml:pos>
-                                                        <gml:pos srsDimension="3">0.0 0.0 0.0</gml:pos>
-                                                    </gml:LinearRing>
-                                                </gml:exterior>
-                                            </gml:Polygon>
-                                        </gml:surfaceMember>
-                                        <gml:surfaceMember>
-                                            <gml:Polygon>
-                                                <gml:exterior>
-                                                    <gml:LinearRing>
-                                                        <gml:pos srsDimension="3">0.0 0.0 0.0</gml:pos>
-                                                        <gml:pos srsDimension="3">1.0 0.0 0.0</gml:pos>
-                                                        <gml:pos srsDimension="3">1.0 0.0 1.0</gml:pos>
-                                                        <gml:pos srsDimension="3">0.0 0.0 1.0</gml:pos>
-                                                        <gml:pos srsDimension="3">0.0 0.0 0.0</gml:pos>
-                                                    </gml:LinearRing>
-                                                </gml:exterior>
-                                            </gml:Polygon>
-                                        </gml:surfaceMember>
-                                        <gml:surfaceMember>
-                                            <gml:Polygon>
-                                                <gml:exterior>
-                                                    <gml:LinearRing>
-                                                        <gml:pos srsDimension="3">1.0 1.0 1.0</gml:pos>
-                                                        <gml:pos srsDimension="3">1.0 0.0 1.0</gml:pos>
-                                                        <gml:pos srsDimension="3">0.0 0.0 1.0</gml:pos>
-                                                        <gml:pos srsDimension="3">0.0 1.0 1.0</gml:pos>
-                                                        <gml:pos srsDimension="3">1.0 1.0 1.0</gml:pos>
-                                                    </gml:LinearRing>
-                                                </gml:exterior>
-                                            </gml:Polygon>
-                                        </gml:surfaceMember>
-                                        <gml:surfaceMember>
-                                            <gml:Polygon>
-                                                <gml:exterior>
-                                                    <gml:LinearRing>
-                                                        <gml:pos srsDimension="3">1.0 1.0 1.0</gml:pos>
-                                                        <gml:pos srsDimension="3">1.0 0.0 1.0</gml:pos>
-                                                        <gml:pos srsDimension="3">1.0 0.0 0.0</gml:pos>
-                                                        <gml:pos srsDimension="3">1.0 1.0 0.0</gml:pos>
-                                                        <gml:pos srsDimension="3">1.0 1.0 1.0</gml:pos>
-                                                    </gml:LinearRing>
-                                                </gml:exterior>
-                                            </gml:Polygon>
-                                        </gml:surfaceMember>
-                                        <gml:surfaceMember>
-                                            <gml:Polygon>
-                                                <gml:exterior>
-                                                    <gml:LinearRing>
-                                                        <gml:pos srsDimension="3">1.0 1.0 1.0</gml:pos>
-                                                        <gml:pos srsDimension="3">1.0 1.0 0.0</gml:pos>
-                                                        <gml:pos srsDimension="3">0.0 1.0 0.0</gml:pos>
-                                                        <gml:pos srsDimension="3">0.0 1.0 1.0</gml:pos>
-                                                        <gml:pos srsDimension="3">1.0 1.0 1.0</gml:pos>
-                                                    </gml:LinearRing>
-                                                </gml:exterior>
-                                            </gml:Polygon>
-                                        </gml:surfaceMember>
-                                    </gml:Shell>
-                                </gml:exterior>
-                            </gml:Solid>
-                        </Geometry3D>
-                    </cellSpaceGeometry>
-                </CellSpace>
-            </cellSpaceMember>
-        </PrimalSpaceFeatures>
-    </primalSpaceFeatures>
-</IndoorFeatures>
+            <core:nodes gml:id="node1">
+              <gml:boundedBy xsi:nil="true"/>
+              <core:stateMember>
+                <core:State gml:id="S1">
+                  <gml:description></gml:description>
+                  <gml:name>S1</gml:name>
+                  <gml:boundedBy xsi:nil="true"/>
+                  <core:duality xlink:href="#C1"/>
+                  <core:connects xlink:href="#T1"/>
+                  <core:connects xlink:href="#T2"/>
+                  <core:geometry>
+                    <gml:Point gml:id="SG-S1">
+                      <gml:pos srsDimension="3">89.8617866296617 204.73888960423105 0.0</gml:pos>
+                    </gml:Point>
+                  </core:geometry>
+                </core:State>
+              </core:stateMember>
+              <core:stateMember>
+                <core:State gml:id="S2">
+                  <gml:description></gml:description>
+                  <gml:name>S2</gml:name>
+                  <gml:boundedBy xsi:nil="true"/>
+                  <core:duality xlink:href="#C2"/>
+                  <core:connects xlink:href="#T1"/>
+                  <core:connects xlink:href="#T2"/>
+                  <core:geometry>
+                    <gml:Point gml:id="SG-S2">
+                      <gml:pos srsDimension="3">90.53961641578336 148.6992934632883 0.0</gml:pos>
+                    </gml:Point>
+                  </core:geometry>
+                </core:State>
+              </core:stateMember>
+            </core:nodes>
+            <core:edges gml:id="edge1">
+              <gml:boundedBy xsi:nil="true"/>
+              <core:transitionMember>
+                <core:Transition gml:id="T1">
+                  <gml:description></gml:description>
+                  <gml:name>T1</gml:name>
+                  <gml:boundedBy xsi:nil="true"/>
+                  <core:weight>0.0</core:weight>
+                  <core:connects xlink:href="#S1"/>
+                  <core:connects xlink:href="#S2"/>
+                  <core:duality xlink:href="#B1"/>
+                  <core:geometry>
+                    <gml:LineString gml:id="TG-T1">
+                      <gml:pos srsDimension="3">89.8617866296617 204.73888960423105 0.0</gml:pos>
+                      <gml:pos srsDimension="3">90.29610749150903 175.82105065707387 0.0</gml:pos>
+                      <gml:pos srsDimension="3">90.53961641578336 148.6992934632883 0.0</gml:pos>
+                    </gml:LineString>
+                  </core:geometry>
+                </core:Transition>
+              </core:transitionMember>
+            </core:edges>
+          </core:SpaceLayer>
+        </core:spaceLayerMember>
+      </core:spaceLayers>
+    </core:MultiLayeredGraph>
+  </core:multiLayeredGraph>
+</core:IndoorFeatures>
+
 
 ```
 Figure 2. the XML document received as the result of GET request.
