@@ -4,18 +4,6 @@ Before create the features
 --------------------------
 
 You need to create the document firstly by sending this form to the server.
-
-```
-
-{
-   "docId" : "", // which document contains this elements
-   "type" : "", // which type of IndoorGML complex feature
-   "id" : "",  // identifier of IndoorGML
-   "parentId" : ""  // the identifier of the element which has the association relationship with this element.
-}
-
-```
-
 InFactory supports the unordered creating of the features. Because InFactory only checkes whether all needed features exist or not when InFactory receive "GET" request from the client. So After creating Document, you can freely create the elements.
 
 The complex features of IndoorGML
